@@ -71,7 +71,7 @@
         event_type: val("event_type"),
         event_date: val("event_date"),
         start_time: val("start_time"),
-        end_time: "",
+        end_time: val("end_time"),
         timezone: "Asia/Jakarta",
         venue_name: val("venue_name"),
         address: val("address"),
