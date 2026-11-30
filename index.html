@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <meta name="description" content="Jalin Undangan — wujudkan undangan pernikahan digital yang personal dan berkesan.">
+  <title>Jalin Undangan — Undangan Digital Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Jalin Undangan beranda"><span class="brand-mark">J</span><span>jalin<span class="brand-light">undangan</span></span></a>
+    <a class="header-link" href="#pesan">Mulai pesan <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UNDANGAN DIGITAL, CERITA PERSONAL</p>
+        <h1>Hari istimewa,<br><em>dirangkai dengan</em> cerita kamu.</h1>
+        <p class="hero-text">Undangan pernikahan digital yang dirancang dengan perhatian pada setiap detail kisah kalian.</p>
+        <a class="primary-link" href="#pesan">Mulai konsultasi <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi bunga dan undangan pernikahan">
+        <div class="art-orbit"></div>
+        <div class="invitation-card">
+          <span class="card-kicker">THE WEDDING OF</span>
+          <span class="card-names">Your<br>Beautiful<br>Story</span>
+          <span class="card-rule"></span>
+          <span class="card-date">A DAY TO REMEMBER</span>
+        </div>
+        <span class="art-leaf leaf-one">✳</span><span class="art-leaf leaf-two">✿</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">DIBUAT UNTUK KALIAN</p>
+      <h2>Bukan sekadar undangan.<br><em>Sebuah cerita yang bisa dibagikan.</em></h2>
+      <div class="intro-grid">
+        <article><span class="feature-no">01</span><h3>Personal</h3><p>Nama, cerita, dan detail acara disusun sesuai perjalanan kalian.</p></article>
+        <article><span class="feature-no">02</span><h3>Praktis</h3><p>Satu tautan untuk dibagikan kepada keluarga dan sahabat.</p></article>
+        <article><span class="feature-no">03</span><h3>Dibantu admin</h3><p>Pesanan diperiksa dan dikonfirmasi sebelum undangan diterbitkan.</p></article>
+      </div>
+    </section>
+
+    <section class="order-section" id="pesan">
+      <div class="order-heading">
+        <p class="eyebrow">MULAI DARI SINI</p>
+        <h2>Ceritakan rencana<br><em>hari bahagiamu.</em></h2>
+        <p>Isi formulir berikut. Tim Jalin akan memeriksa pesanan dan menghubungi kamu untuk langkah selanjutnya.</p>
+        <div class="privacy-note"><span>✦</span> Data pesanan digunakan untuk proses pembuatan undangan dan tidak ditampilkan ke publik.</div>
+      </div>
+
+      <form id="orderForm" class="order-form" novalidate>
+        <div class="form-section-title"><span>01</span><div><h3>Kontak pemesan</h3><p>Ke mana kami bisa menghubungimu?</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Nama lengkap <b>*</b></span><input name="customer_name" autocomplete="name" required maxlength="100" placeholder="Nama kamu"></label>
+          <label class="field"><span>Nomor WhatsApp <b>*</b></span><input name="whatsapp" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="08xxxxxxxxxx"></label>
+          <label class="field field-full"><span>Email (opsional)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="nama@email.com"></label>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="form-section-title"><span>02</span><div><h3>Layanan undangan</h3><p>Untuk tahap awal, pesanan dibuat melalui konsultasi desain custom.</p></div></div>
+        <fieldset class="service-choice">
+          <label class="service-option selected">
+            <input type="radio" name="service_type" value="custom" checked>
+            <span class="radio-mark"></span><span><strong>Desain Custom</strong><small>Undangan dirancang berdasarkan arahan, referensi, dan cerita kalian.</small></span><span class="option-tag">CUSTOM</span>
+          </label>
+        </fieldset>
+        <label class="field field-full"><span>Ceritakan desain yang kamu inginkan <b>*</b></span><textarea name="custom_brief" rows="4" required maxlength="1500" placeholder="Contoh: nuansa garden, warna sage dan ivory, tipografi elegan. Boleh sertakan tautan referensi desain."></textarea><small class="field-hint">Bisa tulis warna, gaya, referensi, atau fitur yang diinginkan.</small></label>
+
+        <div class="form-divider"></div>
+        <div class="form-section-title"><span>03</span><div><h3>Data kedua mempelai</h3><p>Nama yang akan ditampilkan pada undangan.</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Nama lengkap mempelai pria <b>*</b></span><input name="groom_full_name" required maxlength="120" placeholder="Nama lengkap"></label>
+          <label class="field"><span>Nama panggilan mempelai pria <b>*</b></span><input name="groom_nickname" required maxlength="60" placeholder="Nama panggilan"></label>
+          <label class="field"><span>Nama ayah mempelai pria</span><input name="groom_father" maxlength="120" placeholder="Nama ayah"></label>
+          <label class="field"><span>Nama ibu mempelai pria</span><input name="groom_mother" maxlength="120" placeholder="Nama ibu"></label>
+          <label class="field"><span>Nama lengkap mempelai wanita <b>*</b></span><input name="bride_full_name" required maxlength="120" placeholder="Nama lengkap"></label>
+          <label class="field"><span>Nama panggilan mempelai wanita <b>*</b></span><input name="bride_nickname" required maxlength="60" placeholder="Nama panggilan"></label>
+          <label class="field"><span>Nama ayah mempelai wanita</span><input name="bride_father" maxlength="120" placeholder="Nama ayah"></label>
+          <label class="field"><span>Nama ibu mempelai wanita</span><input name="bride_mother" maxlength="120" placeholder="Nama ibu"></label>
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="form-section-title"><span>04</span><div><h3>Rencana acara</h3><p>Isi minimal satu acara. Detail lain bisa dilengkapi bersama admin.</p></div></div>
+        <div class="event-card">
+          <div class="event-card-head"><strong>Acara 1</strong><span>WAJIB</span></div>
+          <div class="field-grid">
+            <label class="field"><span>Jenis acara <b>*</b></span><select name="event_type"><option value="akad">Akad / pemberkatan</option><option value="reception">Resepsi</option><option value="other">Acara lainnya</option></select></label>
+            <label class="field"><span>Tanggal <b>*</b></span><input name="event_date" type="date" required></label>
+            <label class="field"><span>Waktu mulai</span><input name="start_time" type="time"></label>
+            <label class="field"><span>Waktu selesai</span><input name="end_time" type="time"></label>
+            <label class="field field-full"><span>Nama tempat</span><input name="venue_name" maxlength="180" placeholder="Nama gedung / lokasi"></label>
+            <label class="field field-full"><span>Alamat acara</span><textarea name="address" rows="2" maxlength="500" placeholder="Alamat lengkap lokasi acara"></textarea></label>
+          </div>
+        </div>
+
+        <label class="honeypot" aria-hidden="true">Jangan isi kolom ini<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Saya menyetujui data ini digunakan oleh Jalin Undangan untuk memproses pesanan.</span></label>
+        <button class="submit-button" type="submit"><span>Kirim permintaan pesanan</span><span aria-hidden="true">↗</span></button>
+        <p class="form-footnote">Pesanan belum otomatis dipublikasikan. Admin akan meninjau dan menghubungi kamu.</p>
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">J</span><span>jalin<span class="brand-light">undangan</span></span></a><p>Merangkai cerita, menghubungkan dua keluarga.</p><small>© <span id="year"></span> Jalin Undangan</small></footer>
+  <iframe name="jalinSubmitFrame" id="jalinSubmitFrame" title="Pengiriman pesanan" class="submit-frame"></iframe>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
