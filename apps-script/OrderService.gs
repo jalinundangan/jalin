@@ -35,6 +35,7 @@ function simpanPesananJalin(data) {
     const coupleSheet = wajibSheetJalin_(ss, "COUPLES");
     const eventSheet = wajibSheetJalin_(ss, "EVENTS");
     const activitySheet = wajibSheetJalin_(ss, "ACTIVITIES");
+    const revisionSheet = wajibSheetJalin_(ss, "REVISIONS");
 
     customerSheet.appendRow([
       customerId,
@@ -100,9 +101,23 @@ function simpanPesananJalin(data) {
       "system",
       "order-service",
       "order_submitted",
-      "Pesanan dibuat melalui layanan internal.",
+      "Pesanan dibuat melalui formulir website Jalin Undangan.",
       timestamp
     ]);
+
+    if (teksJalin_(data.custom_brief)) {
+      revisionSheet.appendRow([
+        "REV-" + Utilities.getUuid().slice(0, 8).toUpperCase(),
+        orderId,
+        "customer",
+        "custom_design",
+        teksJalin_(data.custom_brief).slice(0, 1500),
+        "open",
+        timestamp,
+        "",
+        ""
+      ]);
+    }
 
     SpreadsheetApp.flush();
 
@@ -144,6 +159,12 @@ function validasiPesananJalin_(data) {
 
   if (data.events && !Array.isArray(data.events)) {
     throw new Error("Data events harus berupa array.");
+  }
+  if (!Array.isArray(data.events) || data.events.length < 1) {
+    throw new Error("Minimal satu acara wajib diisi.");
+  }
+  if (data.service_type === "custom" && !String(data.custom_brief || "").trim()) {
+    throw new Error("Deskripsi desain custom wajib diisi.");
   }
 }
 
