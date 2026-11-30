@@ -1,11 +1,13 @@
 (() => {
   const ENDPOINT = "https://script.google.com/macros/s/AKfycby8wNIUIpdAhh4JsxuBjV_tPyQYjFcIeC2Kha9HV494Lfk8QA1aiVOnWIK4qV1NBufu/exec";
   const form = document.getElementById("orderForm");
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+  if (!form) return;
   const frame = document.getElementById("jalinSubmitFrame");
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
-  document.getElementById("year").textContent = new Date().getFullYear();
 
   function showStatus(message, type) {
     statusBox.textContent = message;
