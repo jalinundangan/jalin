@@ -1,11 +1,9 @@
 /**
- * JALIN UNDANGAN — ORDER SERVICE (tahap internal)
+ * JALIN UNDANGAN — ORDER SERVICE (website order)
  *
  * Menyimpan pesanan ke CUSTOMERS, ORDERS, COUPLES, EVENTS, ACTIVITIES.
- * Belum diekspos sebagai endpoint publik. Jangan deploy sebagai Web App
- * sebelum lapisan CAPTCHA, validasi akses, dan proteksi penyalahgunaan siap.
- *
- * Cara pakai: panggil simpanPesananJalin(data) dari fungsi internal/test.
+ * Dipanggil oleh WebAppApi.gs untuk menyimpan pesanan dari website GitHub Pages.
+ * Endpoint publik tetap memerlukan pemantauan dan perlindungan spam lanjutan.
  */
 
 const JALIN_ORDER_CONFIG = {
