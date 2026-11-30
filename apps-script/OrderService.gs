@@ -151,7 +151,7 @@ function validasiPesananJalin_(data) {
     }
   });
 
-  if (!/^\+?[0-9][0-9\\s-]{7,18}$/.test(String(data.customer.whatsapp))) {
+  if (!/^\+?[0-9][0-9\s-]{7,18}$/.test(String(data.customer.whatsapp))) {
     throw new Error("Format nomor WhatsApp tidak valid.");
   }
 
