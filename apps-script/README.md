@@ -1,25 +1,38 @@
-# Jalin Undangan — Spreadsheet Foundation
+# Jalin Undangan — Apps Script Backend
 
-Fondasi database Jalin Undangan menggunakan satu Google Spreadsheet pusat dan Google Apps Script.
+Apps Script bertugas menerima permintaan dari website GitHub Pages dan menyimpan pesanan ke spreadsheet pusat.
 
-## Mulai
+## File backend
 
-1. Buat Google Spreadsheet bernama **JALIN_UNDANGAN_DATABASE** pada akun bisnis.
-2. Buka **Extensions → Apps Script**.
-3. Salin isi file [Code.gs](./Code.gs) ke editor Apps Script.
-4. Simpan, pilih fungsi `setupJalinDatabase`, lalu klik Run.
-5. Berikan izin yang diminta Google.
-6. Kembali ke spreadsheet dan muat ulang.
+- `Code.gs`: setup struktur database.
+- `OrderService.gs`: validasi dan penyimpanan pesanan.
+- `WebAppApi.gs`: endpoint POST untuk formulir GitHub Pages.
 
-Script membuat 12 sheet beserta header dan dropdown status. Script tidak menimpa sheet yang sudah berisi header berbeda; nama sheet yang konflik akan dilaporkan untuk diperiksa manual.
+## Memasang pembaruan
 
-## Dokumen
+1. Buka proyek Apps Script yang terhubung ke spreadsheet JALIN_UNDANGAN_DATABASE.
+2. Buka file `OrderService.gs`, ganti seluruh isinya dengan file di repository ini.
+3. Buat file script baru bernama `WebAppApi.gs`, lalu salin seluruh isinya dari repository.
+4. Simpan semua file. Jangan jalankan fungsi tes pesanan.
+5. Pilih **Deploy → Manage deployments → Edit** pada deployment Web App yang sudah ada.
+6. Pada Version pilih **New version**, lalu klik **Deploy**. Pertahankan URL Web App yang sama.
+7. Pastikan deployment berjalan sebagai akun pemilik spreadsheet dan akses **Anyone** agar pelanggan dapat mengirim pesanan.
 
-- [Skema database dan aturan keamanan](../database/SCHEMA.md)
-- [Apps Script bootstrap](./Code.gs)
+## Alur pesanan custom
 
-## Batasan saat ini
+Website mengirim data customer, mempelai, acara, dan deskripsi desain custom. Backend:
+- memvalidasi data wajib;
+- menyimpan customer ke `CUSTOMERS`;
+- membuat order berstatus `submitted` di `ORDERS`;
+- menyimpan data mempelai ke `COUPLES`;
+- menyimpan acara ke `EVENTS`;
+- menyimpan permintaan desain ke `REVISIONS` (section `custom_design`, status `open`);
+- mencatat aktivitas di `ACTIVITIES`.
 
-Ini baru tahap bootstrap spreadsheet. Jangan gunakan untuk menerima data customer sungguhan sebelum autentikasi, backend, pembatasan akses per order, upload file, dan mekanisme preview/publikasi selesai dibangun serta diuji.
+Desain custom tidak langsung diterbitkan. Admin tetap harus memeriksa dan menyetujui pesanan.
 
-**Penting:** jangan pernah membagikan spreadsheet pusat sebagai publik atau menaruh rahasia/kredensial di kode frontend.
+## Pengujian
+
+Gunakan data percobaan. Setelah submit, periksa apakah ID order baru muncul di `ORDERS` dan deskripsi desain muncul di `REVISIONS`. Jangan mengirim formulir berulang kali jika halaman belum menampilkan konfirmasi; periksa spreadsheet terlebih dahulu.
+
+Catatan: honeypot di formulir hanya mengurangi spam sederhana, bukan pengganti CAPTCHA atau sistem keamanan produksi.
