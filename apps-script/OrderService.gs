@@ -138,7 +138,7 @@ function validasiPesananJalin_(data) {
     }
   });
 
-  if (!/^\\+?[0-9][0-9\\s-]{7,18}$/.test(String(data.customer.whatsapp))) {
+  if (!/^\+?[0-9][0-9\\s-]{7,18}$/.test(String(data.customer.whatsapp))) {
     throw new Error("Format nomor WhatsApp tidak valid.");
   }
 
@@ -164,7 +164,7 @@ function slugJalin_(value) {
   return String(value || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 70);
