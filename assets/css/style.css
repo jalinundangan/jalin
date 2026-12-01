@@ -504,3 +504,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Catalog preview badge for the imported live demo */
 .theme-demo-link{position:absolute;bottom:31px;z-index:2;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.42);font:700 9px/1 Manrope,Arial,sans-serif;letter-spacing:.13em}
 .theme-card:hover .theme-demo-link{background:rgba(255,255,255,.72)}
+
+
+/* Katalog: satu baris carousel horizontal, hemat ruang dan nyaman di-swipe */
+.catalog-slider-wrap{position:relative;display:flex;align-items:center;gap:12px;min-width:0;margin:26px 0 54px}
+.catalog-slider{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:16px!important;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:8px 3px 20px;scrollbar-width:thin;scrollbar-color:#b7a58e transparent}
+.catalog-slider>.theme-card{flex:0 0 clamp(220px,27vw,300px);width:clamp(220px,27vw,300px);max-width:none!important;scroll-snap-align:start;margin:0}
+.catalog-slider .theme-preview{height:300px}
+.catalog-arrow{flex:0 0 38px;width:38px;height:38px;border:1px solid #d9cbbb;border-radius:50%;background:#fffdf9;color:#5f4b38;font:26px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 18px #49352312;transition:background .2s,transform .2s}
+.catalog-arrow:hover{background:#eee5d9;transform:scale(1.05)}
+.catalog-slider:focus-visible{outline:2px solid #8d7652;outline-offset:4px}
+@media(max-width:650px){.catalog-slider-wrap{gap:0;margin:18px -20px 38px}.catalog-arrow{display:none}.catalog-slider{gap:12px!important;padding:8px 20px 17px;scroll-padding-left:20px}.catalog-slider>.theme-card{flex-basis:78vw;width:78vw}.catalog-slider .theme-preview{height:265px}}
+@media(prefers-reduced-motion:reduce){.catalog-slider{scroll-behavior:auto}}
