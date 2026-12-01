@@ -182,5 +182,8 @@
 @media(max-width:380px){.tutorial-credit .creator-link img{height:28px;max-width:70px}}
 
 /* Jalin logo visibility and sizing repair */
-.made-by-loading img,.jalin-loading-credit>a:first-child img{display:block!important;width:auto!important;height:38px!important;max-width:100px!important;max-height:38px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
-.info-credit .creator-link img,.tutorial-credit .creator-link img,.jalin-page-brand img,.jalin-page-footer img,.jalin-finance-logo,.jalin-finance-footer img{display:block!important;width:auto!important;height:36px!important;max-width:110px!important;max-height:36px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+.made-by-loading img,.jalin-loading-credit>a:first-child img{display:block!important;width:auto!important;height:24px!important;max-width:64px!important;max-height:24px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+.info-credit .creator-link img,.tutorial-credit .creator-link img,.jalin-page-brand img,.jalin-page-footer img,.jalin-finance-logo,.jalin-finance-footer img{display:block!important;width:auto!important;height:24px!important;max-width:68px!important;max-height:24px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+
+/* Compact Jalin logo sizing */
+@media(max-width:380px){.made-by-loading img,.jalin-loading-credit>a:first-child img{height:22px!important;max-height:22px!important;max-width:58px!important}.info-credit .creator-link img,.tutorial-credit .creator-link img{height:22px!important;max-height:22px!important;max-width:62px!important}}
