@@ -8,14 +8,14 @@ const isPersonalInvitation=guest.length>0;
 const displayGuest=isPersonalInvitation?guest:'Bapak/Ibu/Saudara/i';
 const coupleTitle=[TEMPLATE.brideName||'Nama Mempelai Wanita',TEMPLATE.groomName||'Nama Mempelai Pria'].join(' & ');
 document.title=coupleTitle+' — Undangan';
-const coupleHeading=document.querySelector('.elegant-couple');if(coupleHeading)coupleHeading.textContent=coupleTitle;
+const coupleHeading=document.querySelector('.elegant-couple');if(coupleHeading)coupleHeading.innerHTML='<span class="bride-name">'+escapeHTML(TEMPLATE.brideName||'Nama Mempelai Wanita')+'</span><span class="couple-amp">&amp;</span><span class="groom-name">'+escapeHTML(TEMPLATE.groomName||'Nama Mempelai Pria')+'</span>';
 const dateHeading=document.querySelector('.date-pill span');if(dateHeading&&TEMPLATE.eventDateShort)dateHeading.textContent=TEMPLATE.eventDateShort;
 const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=coupleTitle+' — The Wedding';
 const twTitle=document.querySelector('meta[name="twitter:title"]');if(twTitle)twTitle.content=coupleTitle+' — The Wedding';
 const greetingLabel=$('guestGreetingLabel');
 if(greetingLabel) greetingLabel.textContent=isPersonalInvitation?'TERUNTUK':'KEPADA YTH.';
 $('startGuest').textContent=displayGuest;
-const coupleLabel=document.querySelector('.elegant-couple');if(coupleLabel)coupleLabel.textContent=(TEMPLATE_CONFIG.brideName||'Nama Mempelai Wanita')+' & '+(TEMPLATE_CONFIG.groomName||'Nama Mempelai Pria');
+
 if(!TEMPLATE_CONFIG.musicUrl){const musicButton=$('musicBtn');if(musicButton)musicButton.style.display='none';}
 const escapeHTML=value=>String(value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
 function fillTemplate(value){return String(value||'').replace(/\{\{([A-Za-z0-9_]+)\}\}/g,(_,key)=>escapeHTML(TEMPLATE_CONFIG[key]??''));}
