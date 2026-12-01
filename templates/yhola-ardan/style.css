@@ -162,3 +162,15 @@
 .jalin-popup-brand{gap:3px;margin:13px auto 2px;padding-top:9px;font-size:10px}
 .jalin-popup-brand img{height:21px;max-width:56px}
 @media(max-width:380px){.jalin-loading-credit>a:first-child img{height:23px;max-width:61px}.jalin-screen-brand img{height:17px;max-width:45px}.jalin-scene-brand img{height:15px;max-width:40px}.jalin-popup-brand img{height:19px;max-width:51px}}
+
+
+/* Jalin logo: quieter attribution so the invitation remains the visual focus */
+.jalin-loading-credit>a:first-child img{height:18px;max-width:48px;max-height:18px}
+.tutorial-credit .creator-link img{height:16px;max-width:42px;max-height:16px}
+.jalin-screen-brand{padding:2px 4px;border:0;background:rgba(255,248,235,.55);box-shadow:none;border-radius:6px}
+.jalin-screen-brand img{height:13px;max-width:35px}
+.jalin-scene-brand{padding:2px 3px;background:rgba(255,248,235,.45);border:0;box-shadow:none}
+.jalin-scene-brand img{height:11px;max-width:30px}
+.jalin-popup-brand{gap:2px;margin:10px auto 1px;padding-top:7px;font-size:9px}
+.jalin-popup-brand img{height:15px;max-width:40px}
+@media(max-width:380px){.jalin-loading-credit>a:first-child img{height:17px;max-width:45px}.jalin-screen-brand img{height:12px;max-width:32px}.jalin-scene-brand img{height:10px;max-width:27px}.jalin-popup-brand img{height:14px;max-width:37px}}
