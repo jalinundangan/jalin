@@ -299,3 +299,31 @@ body{overflow-x:hidden}
   .service-option small{font-size:10px}
   .option-tag{display:none}
 }
+
+
+/* Jalin typography & icon system — consistent across iOS and Android */
+:root{
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ink:#30241f;--muted:#796b60;--gold:#bd9a68;--gold-deep:#8e6c43;
+}
+html,body,button,input,select,textarea{font-family:var(--sans)}
+body{font-size:14px;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,.brand,.card-names,.theme-preview strong,.theme-meta>span,.section-heading h2,.order-heading h2,.form-section-title h3,.price-card h2,.about-page h2{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+.hero h1,.page-hero h1{font-weight:600;letter-spacing:-.04em}
+.hero h1 em,.page-hero h1 em,.home-intro h2 em,.home-cta h2 em{font-style:italic}
+.eyebrow,.header-nav a,.header-link,.primary-link,.field,.submit-button{font-family:var(--sans);letter-spacing:.015em}
+.brand-logo{image-rendering:auto}
+.ui-arrow{display:inline-block;width:9px;height:9px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);vertical-align:1px;margin-left:8px;flex:0 0 auto}
+.footer-top{display:inline-flex;align-items:center;gap:8px}
+.footer-top:after{content:"";width:8px;height:8px;border-left:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);margin-top:5px}
+.mobile-menu-toggle{appearance:none;-webkit-appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mobile-menu-toggle span{height:2px;border-radius:8px}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+@media(max-width:650px){
+  body{font-size:14px}
+  .hero h1,.page-hero h1{font-weight:600}
+  .intro h2,.home-intro h2,.home-cta h2,.showcase-heading h2{font-weight:600}
+  .header-link,.primary-link,.submit-button{font-size:11px}
+}
