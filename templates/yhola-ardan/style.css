@@ -75,6 +75,7 @@
 .creator-link,.whatsapp-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#5b341f;text-decoration:none;font-size:12px;line-height:1.2}
 .creator-link strong{font-weight:800}
 .creator-link img{width:auto;height:22px;max-width:18px;object-fit:contain;display:block}
+.info-credit .creator-link img{width:auto;height:32px;max-width:110px;object-fit:contain;display:block}
 .creator-or{margin:6px 0;color:#795944;font-size:10px}
 .whatsapp-link{font-weight:700}
 .whatsapp-link img{width:21px;height:21px;object-fit:contain;display:block}
