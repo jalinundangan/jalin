@@ -15,14 +15,18 @@
         </div>
 
         <div class="form-divider"></div>
-        <div class="form-section-title"><span>02</span><div><h3>Layanan undangan</h3><p>Untuk tahap awal, pesanan dibuat melalui konsultasi desain custom.</p></div></div>
+        <div class="form-section-title"><span>02</span><div><h3>Pilih tema undangan</h3><p>Pilih template yang tersedia atau ajukan desain custom.</p></div></div>
         <fieldset class="service-choice">
           <label class="service-option selected">
-            <input type="radio" name="service_type" value="custom" checked>
-            <span class="radio-mark"></span><span><strong>Desain Custom</strong><small>Undangan dirancang berdasarkan arahan, referensi, dan cerita kalian.</small></span><span class="option-tag">CUSTOM</span>
+            <input type="radio" name="service_type" value="template" checked>
+            <span class="radio-mark"></span><span><strong>Interactive Wedding — Yhola & Ardan</strong><small>Template interaktif dengan storytelling, galeri, RSVP, dan hadiah. Data contoh akan diganti dengan data pasangan.</small></span><span class="option-tag">TEMA 01</span>
+          </label>
+          <label class="service-option">
+            <input type="radio" name="service_type" value="custom">
+            <span class="radio-mark"></span><span><strong>Desain Custom</strong><small>Undangan dirancang berdasarkan arahan dan referensi kalian.</small></span><span class="option-tag">CUSTOM</span>
           </label>
         </fieldset>
-        <label class="field field-full"><span>Ceritakan desain yang kamu inginkan <b>*</b></span><textarea name="custom_brief" rows="4" required maxlength="1500" placeholder="Contoh: nuansa garden, warna sage dan ivory, tipografi elegan. Boleh sertakan tautan referensi desain."></textarea><small class="field-hint">Bisa tulis warna, gaya, referensi, atau fitur yang diinginkan.</small></label>
+        <label class="field field-full" id="briefField"><span>Ceritakan desain yang kamu inginkan</span><textarea name="custom_brief" rows="4" maxlength="1500" placeholder="Contoh: nuansa garden, warna sage dan ivory, tipografi elegan. Boleh sertakan tautan referensi desain."></textarea><small class="field-hint">Wajib diisi jika memilih desain custom.</small></label>
 
         <div class="form-divider"></div>
         <div class="form-section-title"><span>03</span><div><h3>Data kedua mempelai</h3><p>Nama yang akan ditampilkan pada undangan.</p></div></div>
