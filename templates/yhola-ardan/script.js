@@ -75,9 +75,44 @@ function initAmbient(){
 }
 initAmbient();
 
-/* loading */
-const loadSteps=[0,25,50,80,100];let li=0;$('loadingProgress').style.width='0%';$('loadingLabel').textContent='LOADING 0%';
-const lt=setInterval(()=>{li++;$('loadingProgress').style.width=loadSteps[li]+'%';$('loadingLabel').textContent='LOADING '+loadSteps[li]+'%';if(li===4){clearInterval(lt);setTimeout(()=>{const ls=$('loadingStage');ls.classList.add('loading-stage-open');setTimeout(()=>{$('loading').classList.add('hidden');$('start').classList.remove('hidden')},1050)},250)}},650);
+/* loading — wait for the artwork, but never leave the guest stuck on this screen */
+const loadingStage=$('loadingStage');
+const loadingImages=[...loadingStage.querySelectorAll('img')];
+const loadingProgress=$('loadingProgress');
+const loadingLabel=$('loadingLabel');
+let loadingDone=false;
+function finishLoading(){
+  if(loadingDone)return;
+  loadingDone=true;
+  loadingProgress.style.width='100%';
+  loadingLabel.textContent='LOADING 100%';
+  setTimeout(()=>{
+    loadingStage.classList.add('loading-stage-open');
+    setTimeout(()=>{
+      $('loading').classList.add('hidden');
+      $('start').classList.remove('hidden');
+    },950);
+  },180);
+}
+loadingImages.forEach(img=>{
+  img.addEventListener('error',()=>{img.style.visibility='hidden';},{once:true});
+});
+let progress=0;
+const progressTimer=setInterval(()=>{
+  progress=Math.min(progress+8,92);
+  loadingProgress.style.width=progress+'%';
+  loadingLabel.textContent='LOADING '+progress+'%';
+  if(progress>=92)clearInterval(progressTimer);
+},160);
+const artworkReady=Promise.all(loadingImages.map(img=>new Promise(resolve=>{
+  if(img.complete){resolve();return;}
+  img.addEventListener('load',resolve,{once:true});
+  img.addEventListener('error',resolve,{once:true});
+})));
+Promise.race([artworkReady,new Promise(resolve=>setTimeout(resolve,2600))]).then(()=>{
+  clearInterval(progressTimer);
+  finishLoading();
+});
 $('startBtn').onclick=()=>{unlockAudio();sfx('start');$('start').classList.add('hidden');$('tutorial').classList.remove('hidden')};
 $('continueBtn').onclick=()=>{unlockAudio();sfx('start');$('tutorial').classList.add('hidden');$('scene').classList.remove('hidden');startExperience()};
 /* music */
@@ -109,7 +144,7 @@ function chairJolt(){const chair=document.querySelector('[data-id="chair"]');if(
 function scheduleChair(){setTimeout(()=>{if(!document.hidden){chairJolt();sfx('chair')}scheduleChair()},8000+Math.random()*5000)}
 /* popup */
 const popupData={
- couple:{art:'YHOLA & ARDAN UTK POP UP.png',body:`<p>Kami ingin berbagi kabar bahagia bahwa kami akan melangsungkan pernikahan. Dengan penuh kebahagiaan, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan turut memberikan doa restu pada acara pernikahan kami.</p><div class="person-block"><b>{{groomName}}</b><span>Putra dari</span><strong>{{groomParents}}</strong></div><div class="couple-separator">&amp;</div><div class="person-block"><b>{{brideName}}</b><span>Putri dari</span><strong>{{brideParents}}</strong></div><div class="instagram-row"><a class="ig-link" href="#" target="_blank" rel="noopener"><span>{{brideShortName}}</span><span class="ig-icon">◎</span></a><a class="ig-link" href="#" target="_blank" rel="noopener"><span>{{groomShortName}}</span><span class="ig-icon">◎</span></a></div>`},
+ couple:{art:'YHOLA & ARDAN UTK POP UP.png',body:`<p class="couple-intro">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p><div class="person-block bride-block"><span class="person-role">Mempelai Wanita</span><b>{{brideName}}</b><span class="person-parent-label">Putri dari</span><strong>{{brideParents}}</strong></div><div class="couple-separator" aria-label="dan">&amp;</div><div class="person-block groom-block"><span class="person-role">Mempelai Pria</span><b>{{groomName}}</b><span class="person-parent-label">Putra dari</span><strong>{{groomParents}}</strong></div><div class="instagram-row" id="coupleInstagram" hidden><a class="ig-link bride-instagram" target="_blank" rel="noopener"><span>{{brideShortName}}</span><span class="ig-icon">◎</span></a><a class="ig-link groom-instagram" target="_blank" rel="noopener"><span>{{groomShortName}}</span><span class="ig-icon">◎</span></a></div>`},
  people:{body:`<p class="center"><b>Pesan dari Kami</b></p><p class="center">Semoga hari bahagia ini menjadi awal perjalanan yang penuh cinta dan kebaikan.</p>`},
  story:{art:'LOVE STORY UTK POP UP.png',body:`<img class="hero-photo" src="gallery/Love Story Sedang.jpeg" alt="Cerita Kami"><p>Berawal dari sebuah pertemuan sederhana, dua cerita perlahan tumbuh menjadi satu perjalanan.</p><p>Seiring waktu, kami memilih untuk melangkah bersama dan saling menguatkan.</p><p>Kami adalah dua pribadi dengan karakter yang cukup berbeda. Mempelai wanita memiliki karakter yang unik, sementara mempelai pria melengkapinya dengan caranya sendiri. Namun, justru dari perbedaan itulah kami belajar untuk saling memahami, melengkapi, dan menikmati setiap perjalanan bersama.</p><p>Dalam perjalanan ini, kami belajar untuk saling memahami, melengkapi, dan menjaga. Ada banyak cerita, tawa, perbedaan, dan momen sederhana yang akhirnya menjadi bagian dari perjalanan kami.</p><p>Kini, kami berharap cerita ini tidak berhenti sampai di sini. Semoga romansa yang telah kami bangun terus membara, dipenuhi canda tawa, kasih sayang, dan kebahagiaan dalam setiap langkah yang akan kami jalani bersama.</p>`},
  date:{art:'DATE & VENUE UTK POP UP.png',body:`<div class="date-venue-body"><img class="map-photo" src="gallery/venue.jpg" alt="Lokasi acara"><div class="date-venue-date">{{eventDate}}</div><div class="date-venue-divider">✦</div><div class="date-venue-times"><div><span>Akad</span><b>{{akadTime}}</b></div><div><span>Resepsi</span><b>{{receptionTime}}</b></div></div><div class="date-venue-divider">✦</div><div class="date-venue-venue"><strong>{{venueName}}</strong><span>{{venueAddress}}</span></div><div class="date-venue-dress"><strong>Dress Code</strong><span>“Pakaian Ternyaman, Versi Terbaikmu”</span></div><button class="maps-image" id="mapsBtn"><img src="assets/BUKA MAPS.png" alt="Buka Maps"></button></div>`},
@@ -120,7 +155,7 @@ const popupData={
 };
 Object.keys(popupData).forEach(key=>{const item=popupData[key];if(item&&item.body)item.body=item.body.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g,(_,name)=>escapeHTML(TEMPLATE_CONFIG[name]??''));});
 function arrangeGalleryByOrientation(){const g=document.querySelector('.gallery');if(!g||g.dataset.arranged==='1')return;const imgs=[...g.querySelectorAll(':scope > img')];const build=()=>{if(!imgs.every(im=>im.complete))return;const portraits=imgs.filter(im=>im.naturalWidth>0&&im.naturalHeight>=im.naturalWidth);const landscapes=imgs.filter(im=>im.naturalWidth>0&&im.naturalHeight<im.naturalWidth);const unknown=imgs.filter(im=>im.naturalWidth===0);const groups=[portraits,landscapes,unknown];g.replaceChildren();for(const group of groups){for(let i=0;i<group.length;i+=2){const row=document.createElement('div');row.className='gallery-row';group.slice(i,i+2).forEach(im=>{const cell=document.createElement('div');cell.className='gallery-item';cell.appendChild(im);row.appendChild(cell)});g.appendChild(row)}}g.dataset.arranged='1'};imgs.forEach(im=>{if(!im.complete)im.addEventListener('load',build,{once:true}),im.addEventListener('error',build,{once:true})});build()}
-function openPopup(id){const d=popupData[id];if(!d)return;const pc=$('popupContent');pc.className='popup-content '+(id==='couple'?'couple-popup':'');pc.innerHTML=(d.art?`<img class="popup-art" src="assets/${d.art}" alt="">`:'')+fillTemplate(d.body);$('backdrop').classList.remove('hidden');$('backdrop').setAttribute('aria-hidden','false');if(id==='gallery')arrangeGalleryByOrientation();if(id==='date')$('mapsBtn').onclick=()=>{if(TEMPLATE_CONFIG.mapsUrl)window.open(TEMPLATE_CONFIG.mapsUrl,'_blank');else alert('Tautan Google Maps belum diisi.');};if(id==='gift')document.querySelectorAll('.copy-btn').forEach(b=>b.onclick=()=>copyNumber(b));if(id==='rsvp')wireRsvp();if(id==='people'){const a=$('vnPlayer');duckMusic();a.onplay=duckMusic;a.onpause=restoreMusic;a.onended=restoreMusic}if(id==='chair'){chairJolt();sfx('chair');setTimeout(chairJolt,300)}}
+function openPopup(id){const d=popupData[id];if(!d)return;const pc=$('popupContent');pc.className='popup-content '+(id==='couple'?'couple-popup':'');pc.innerHTML=(d.art?`<img class="popup-art" src="assets/${d.art}" alt="">`:'')+fillTemplate(d.body);$('backdrop').classList.remove('hidden');$('backdrop').setAttribute('aria-hidden','false');if(id==='couple'){const social=$('coupleInstagram');const brideLink=TEMPLATE_CONFIG.brideInstagram||'';const groomLink=TEMPLATE_CONFIG.groomInstagram||'';social.hidden=!(brideLink||groomLink);const brideAnchor=pc.querySelector('.bride-instagram');const groomAnchor=pc.querySelector('.groom-instagram');if(brideLink){brideAnchor.href=brideLink;}else{brideAnchor.hidden=true;}if(groomLink){groomAnchor.href=groomLink;}else{groomAnchor.hidden=true;}}if(id==='gallery')arrangeGalleryByOrientation();if(id==='date')$('mapsBtn').onclick=()=>{if(TEMPLATE_CONFIG.mapsUrl)window.open(TEMPLATE_CONFIG.mapsUrl,'_blank');else alert('Tautan Google Maps belum diisi.');};if(id==='gift')document.querySelectorAll('.copy-btn').forEach(b=>b.onclick=()=>copyNumber(b));if(id==='rsvp')wireRsvp();if(id==='people'){const a=$('vnPlayer');duckMusic();a.onplay=duckMusic;a.onpause=restoreMusic;a.onended=restoreMusic}if(id==='chair'){chairJolt();sfx('chair');setTimeout(chairJolt,300)}}
 function copyNumber(btn){const n=btn.dataset.copy,done=()=>{btn.textContent='✓';setTimeout(()=>btn.textContent='COPY',1500)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(n).then(done).catch(()=>fallbackCopy(n,done));else fallbackCopy(n,done)}function fallbackCopy(n,done){const t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}finally{t.remove()}}
 const RSVP_API_URL=TEMPLATE_CONFIG.rsvpEndpoint||''; // Diisi oleh sistem pesanan Jalin.
 async function sendRsvpToSheet(payload){
