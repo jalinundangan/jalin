@@ -29,13 +29,13 @@ button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:var(--soft);
 .empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:13px}
 .notice{background:#f8f4e9;border:1px solid #eee4c9;padding:11px 12px;border-radius:12px;color:#756641;font-size:11px;line-height:1.5;margin-top:12px}
 #messagePreview{white-space:pre-wrap;background:#f8f8f4;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.55;max-height:220px;overflow:auto;margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}.jalin-page-brand{display:flex;flex-direction:column;align-items:center;gap:5px;width:max-content;margin:0 auto 18px;color:var(--green-dark);font-size:12px;font-weight:800;text-decoration:none}.jalin-page-brand img{display:block;width:auto;height:46px;max-width:150px;object-fit:contain}.jalin-page-footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:18px}.jalin-page-footer a{display:inline-flex;align-items:center;gap:7px;color:var(--green-dark);font-weight:700;text-decoration:none}.jalin-page-footer img{height:27px;width:auto;max-width:90px;object-fit:contain}
 @media(min-width:600px){main{padding-top:24px}.contact{padding:15px}.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions button:last-child{grid-column:auto}#previewPanel .actions{grid-template-columns:repeat(3,minmax(0,1fr))}#previewPanel #closePreview{grid-column:auto}}
 @media(max-width:420px){.tools input[type=search]{flex-basis:100%}.tools button{flex:1 1 calc(50% - 8px)}.contact-data{gap:6px}.data-box{padding:7px}.actions{gap:7px}.actions button{font-size:11px;padding:9px 6px}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">The Wedding of</div><h1>Yhola &amp; Ardan</h1><p>Pengelolaan undangan WhatsApp personal</p></header>
+<header><a class="jalin-page-brand" href="https://jalinundangan.github.io/jalin/" target="_blank" rel="noopener"><img src="/jalin/assets/images/jalin-logo.png" alt="Logo Jalin"><span>Jalin Undangan</span></a><div class="eyebrow">The Wedding of</div><h1>Yhola &amp; Ardan</h1><p>Pengelolaan undangan WhatsApp personal</p></header>
 <main>
 <section class="panel">
 <h2>1. Daftar kontak</h2>
@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
 <div id="previewName" class="hint"></div><div id="messagePreview"></div>
 <div class="actions"><button id="copyPreview">Copy Kalimat</button><button id="previewSend">Buka WhatsApp</button><button id="closePreview" class="secondary">Tutup</button></div>
 </section>
-<footer>Yhola &amp; Ardan · 22 November 2026</footer>
+<footer class="jalin-page-footer"><a href="https://jalinundangan.github.io/jalin/" target="_blank" rel="noopener"><img src="/jalin/assets/images/jalin-logo.png" alt="">Jalin Undangan</a><span>Yhola &amp; Ardan · 22 November 2026</span><a href="https://wa.me/62881081180300" target="_blank" rel="noopener">WhatsApp 0881-0811-8030</a></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
