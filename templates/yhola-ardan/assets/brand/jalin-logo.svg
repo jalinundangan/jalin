@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 173" role="img" aria-labelledby="title desc">
+<title id="title">Jalin Undangan</title><desc id="desc">Logo Jalin Undangan</desc>
+<g fill="#6b432d">
+<path d="M55 27h20v82c0 25-15 39-39 39-15 0-27-6-35-17l14-13c5 7 12 11 21 11 13 0 19-7 19-21V27z"/>
+<path d="M105 27h20v119h-20z"/>
+<path d="M156 27h20v119h-20z"/>
+<path d="M197 27h20v119h-20z"/>
+<path d="M248 27h20v119h-20z"/>
+<path d="M289 27h20v119h-20z"/>
+</g>
+<g fill="#6b432d" font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+<text x="342" y="104" font-size="82" letter-spacing="3">JALIN</text>
+</g>
+<path d="M344 122h300" stroke="#b58a61" stroke-width="3"/>
+<text x="345" y="155" fill="#8a6548" font-family="Arial, sans-serif" font-size="25" letter-spacing="10">UNDANGAN</text>
+</svg>
