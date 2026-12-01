@@ -516,3 +516,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .catalog-slider:focus-visible{outline:2px solid #8d7652;outline-offset:4px}
 @media(max-width:650px){.catalog-slider-wrap{gap:0;margin:18px -20px 38px}.catalog-arrow{display:none}.catalog-slider{gap:12px!important;padding:8px 20px 17px;scroll-padding-left:20px}.catalog-slider>.theme-card{flex-basis:78vw;width:78vw}.catalog-slider .theme-preview{height:265px}}
 @media(prefers-reduced-motion:reduce){.catalog-slider{scroll-behavior:auto}}
+
+
+/* Jalin icon refresh — refined champagne line icons, consistent across pages */
+.jalin-icon{width:46px;height:46px;display:inline-grid;place-items:center;flex:0 0 46px;border:1px solid #dfcfba;border-radius:15px 4px 15px 4px;background:linear-gradient(145deg,#fffdf9,#f2e9dc);color:#98764e;box-shadow:0 5px 16px rgba(77,55,32,.055);transition:transform .28s ease,background .28s ease,border-color .28s ease}
+.jalin-icon svg{width:22px;height:22px;display:block}
+.home-tiles a>.jalin-icon{margin-bottom:4px;width:50px;height:50px}
+.home-tiles a:hover>.jalin-icon,.feature-page article:hover>.jalin-icon,.steps-page article:hover>.jalin-icon{transform:translateY(-3px);background:#f1e5d4;border-color:#c9ad88}
+.feature-page article,.steps-page article{grid-template-columns:52px minmax(0,1fr);align-items:start;gap:18px}
+.feature-page article>.jalin-icon,.steps-page article>.jalin-icon{margin-top:2px}
+.feature-page article:hover,.steps-page article:hover{padding-left:14px}
+.home-tiles a>span:not(.jalin-icon){display:none}
+.home-tiles h3{margin-top:14px}
+.catalog-arrow{font-size:0}
+.catalog-arrow:before{content:"";width:9px;height:9px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor;display:block}
+.catalog-prev:before{transform:rotate(-135deg);margin-left:4px}
+.catalog-next:before{transform:rotate(45deg);margin-right:4px}
+.help-page summary:after{content:"+";width:24px;height:24px;display:grid;place-items:center;top:50%;transform:translateY(-50%);border:1px solid #dfcfba;border-radius:50%;font:400 16px/1 var(--sans);background:#fffaf3}
+.help-page details[open] summary:after{content:"−";transform:translateY(-50%);background:#efe4d5}
+@media(max-width:650px){
+ .jalin-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px 4px 13px 4px}
+ .jalin-icon svg{width:20px;height:20px}
+ .feature-page article,.steps-page article{grid-template-columns:44px minmax(0,1fr);gap:13px}
+ .home-tiles a>.jalin-icon{width:44px;height:44px}
+}
