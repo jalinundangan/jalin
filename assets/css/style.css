@@ -392,3 +392,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .mobile-menu-toggle{width:35px;height:35px;flex-basis:35px}
  .hero{padding-inline:18px}
 }
+
+
+/* Button collision fix: allow labels to wrap and keep controls in their own flow */
+.primary-link,.header-link,.text-link,.submit-button,.footer-top{
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+.primary-link,.header-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  vertical-align:middle;
+  text-align:center;
+}
+.hero-copy .primary-link{margin:0 10px 12px 0}
+.hero-copy .text-link{display:inline-flex;align-items:center;margin:0 0 12px;padding:10px 0;vertical-align:middle}
+.primary-link:after,.header-link:after{pointer-events:none}
+.home-cta .primary-link,.catalog-note .primary-link,.price-card .primary-link,.help-contact .primary-link{
+  margin:18px 8px 8px 0;
+}
+.submit-button{white-space:normal;overflow-wrap:anywhere;padding-inline:18px}
+.header-link{flex:0 1 auto}
+.header-nav{min-width:0}
+@media(max-width:650px){
+ .site-header{display:flex;flex-wrap:nowrap;align-items:center}
+ .brand{flex:1 1 0;min-width:0}
+ .header-link{flex:0 1 auto;max-width:42vw;padding:9px 10px;font-size:9px}
+ .header-link:after{flex:0 0 7px}
+ .mobile-menu-toggle{flex:0 0 38px}
+ .hero-copy .primary-link,.hero-copy .text-link{margin:0 8px 12px 0}
+ .primary-link,.text-link{font-size:11px}
+ .home-cta .primary-link,.catalog-note .primary-link,.price-card .primary-link,.help-contact .primary-link{margin:16px 0 6px}
+ .submit-button{width:100%;min-height:52px;gap:10px}
+}
+@media(max-width:360px){
+ .header-link{max-width:39vw;padding:8px 7px;font-size:8px}
+ .hero-copy .primary-link,.hero-copy .text-link{display:flex;width:max-content;max-width:100%;margin:0 0 11px}
+}
