@@ -103,3 +103,11 @@ footer .brand:after{width:128px;height:38px}
 footer .brand{width:124px;height:40px}
 .jalin-welcome-logo{display:block;width:min(310px,68vw);height:auto;max-height:130px;object-fit:contain}
 @media(max-width:560px){.brand{width:108px;height:34px}.site-header{gap:10px}footer .brand{width:112px;height:36px}}
+
+/* Explicit image logo: bypass pseudo-element logo rendering */
+.brand:after{content:none!important;display:none!important}
+.brand{display:inline-flex;align-items:center;justify-content:flex-start;width:auto;height:auto;min-height:40px;overflow:visible}
+.brand-logo{display:block;width:clamp(112px,12vw,154px);height:auto;max-height:48px;object-fit:contain;object-position:left center}
+footer .brand-logo{width:124px;max-height:42px}
+.jalin-welcome-logo{width:min(330px,72vw);height:auto;max-height:140px;object-fit:contain}
+@media(max-width:560px){.brand{min-height:34px}.brand-logo{width:108px;max-height:36px}footer .brand-logo{width:112px;max-height:38px}}
