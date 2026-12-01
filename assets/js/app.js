@@ -8,6 +8,23 @@
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
+  const serviceRadios = [...form.querySelectorAll('input[name="service_type"]')];
+  const briefField = document.getElementById("briefField");
+  const briefInput = form.elements.custom_brief;
+  const requestedTheme = new URLSearchParams(window.location.search).get("theme");
+  if (requestedTheme === "yhola-ardan") {
+    const templateRadio = serviceRadios.find(r => r.value === "template");
+    if (templateRadio) templateRadio.checked = true;
+  }
+  function syncServiceChoice() {
+    const selected = serviceRadios.find(r => r.checked);
+    const isCustom = !selected || selected.value === "custom";
+    serviceRadios.forEach(r => r.closest(".service-option")?.classList.toggle("selected", r.checked));
+    if (briefField) briefField.hidden = !isCustom;
+    if (briefInput) briefInput.required = isCustom;
+  }
+  serviceRadios.forEach(r => r.addEventListener("change", syncServiceChoice));
+  syncServiceChoice();
 
   function showStatus(message, type) {
     statusBox.textContent = message;
@@ -46,16 +63,18 @@
     submitButton.querySelector("span").textContent = "Mengirim pesanan…";
     showStatus("Sedang mengirim pesanan. Mohon jangan tutup halaman ini.", "success");
 
+    const selectedService = serviceRadios.find(r => r.checked)?.value || "custom";
+    const selectedTheme = selectedService === "template" ? "yhola-ardan" : "custom";
     const payload = {
       customer: {
         full_name: val("customer_name"),
         whatsapp: val("whatsapp"),
         email: val("email")
       },
-      service_type: "custom",
+      service_type: selectedService,
       custom_brief: val("custom_brief"),
-      theme_id: "custom",
-      package_code: "custom",
+      theme_id: selectedTheme,
+      package_code: selectedTheme,
       couple: {
         groom_full_name: val("groom_full_name"),
         groom_nickname: val("groom_nickname"),
