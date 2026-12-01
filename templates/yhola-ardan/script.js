@@ -1,10 +1,17 @@
 const $=id=>document.getElementById(id);
 // Invitation mode: a non-empty ?to= value means personal; otherwise use the neutral public version.
 const TEMPLATE_CONFIG=window.JALIN_TEMPLATE_CONFIG||{};
+const TEMPLATE=window.JALIN_TEMPLATE_CONFIG||{};
 const guestParam=new URLSearchParams(location.search).get('to');
 const guest=(guestParam||'').trim();
 const isPersonalInvitation=guest.length>0;
 const displayGuest=isPersonalInvitation?guest:'Bapak/Ibu/Saudara/i';
+const coupleTitle=[TEMPLATE.brideName||'Nama Mempelai Wanita',TEMPLATE.groomName||'Nama Mempelai Pria'].join(' & ');
+document.title=coupleTitle+' — Undangan';
+const coupleHeading=document.querySelector('.elegant-couple');if(coupleHeading)coupleHeading.textContent=coupleTitle;
+const dateHeading=document.querySelector('.date-pill span');if(dateHeading&&TEMPLATE.eventDateShort)dateHeading.textContent=TEMPLATE.eventDateShort;
+const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=coupleTitle+' — The Wedding';
+const twTitle=document.querySelector('meta[name="twitter:title"]');if(twTitle)twTitle.content=coupleTitle+' — The Wedding';
 const greetingLabel=$('guestGreetingLabel');
 if(greetingLabel) greetingLabel.textContent=isPersonalInvitation?'TERUNTUK':'KEPADA YTH.';
 $('startGuest').textContent=displayGuest;
@@ -22,6 +29,7 @@ const sfxAudio={
 };
 function sfx(type='object'){unlockAudio();const a=sfxAudio[type];if(!a)return;try{a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
 window.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
+if(!TEMPLATE.musicUrl){const musicControl=$('musicBtn');if(musicControl)musicControl.hidden=true;}
 
 /* Ambient butterflies + slow natural roaming fireflies */
 function initAmbient(){
@@ -109,6 +117,7 @@ const popupData={
  rsvp:{art:'RSVP UTK POP UP.png',body:`<div class="form"><input id="rsvpName" placeholder="Nama"><div class="choices"><button id="attYes">Hadir</button><button id="attNo">Tidak Hadir</button></div><div id="count"><input id="guestCount" type="number" min="1" max="10" placeholder="Jumlah tamu"></div><textarea id="rsvpMsg" rows="3" placeholder="Ucapan (opsional)"></textarea><button class="pill" id="rsvpSend">Kirim RSVP</button></div>`},
  chair:{body:`<p><b>Hai! 🤍</b></p><p>Terima kasih ya sudah jadi salah satu orang baik yang kami kenal.</p><p>Senang pernah dipertemukan dan berbagi cerita denganmu.</p><p>Sampai ketemu di hari bahagia kami!</p>`}
 };
+Object.keys(popupData).forEach(key=>{const item=popupData[key];if(item&&item.body)item.body=item.body.replace(/\\{\\{([a-zA-Z0-9_]+)\\}\\}/g,(_,name)=>escapeHTML(TEMPLATE[name]??''));});
 function arrangeGalleryByOrientation(){const g=document.querySelector('.gallery');if(!g||g.dataset.arranged==='1')return;const imgs=[...g.querySelectorAll(':scope > img')];const build=()=>{if(!imgs.every(im=>im.complete))return;const portraits=imgs.filter(im=>im.naturalWidth>0&&im.naturalHeight>=im.naturalWidth);const landscapes=imgs.filter(im=>im.naturalWidth>0&&im.naturalHeight<im.naturalWidth);const unknown=imgs.filter(im=>im.naturalWidth===0);const groups=[portraits,landscapes,unknown];g.replaceChildren();for(const group of groups){for(let i=0;i<group.length;i+=2){const row=document.createElement('div');row.className='gallery-row';group.slice(i,i+2).forEach(im=>{const cell=document.createElement('div');cell.className='gallery-item';cell.appendChild(im);row.appendChild(cell)});g.appendChild(row)}}g.dataset.arranged='1'};imgs.forEach(im=>{if(!im.complete)im.addEventListener('load',build,{once:true}),im.addEventListener('error',build,{once:true})});build()}
 function openPopup(id){const d=popupData[id];if(!d)return;const pc=$('popupContent');pc.className='popup-content '+(id==='couple'?'couple-popup':'');pc.innerHTML=(d.art?`<img class="popup-art" src="assets/${d.art}" alt="">`:'')+fillTemplate(d.body);$('backdrop').classList.remove('hidden');$('backdrop').setAttribute('aria-hidden','false');if(id==='gallery')arrangeGalleryByOrientation();if(id==='date')$('mapsBtn').onclick=()=>{if(TEMPLATE_CONFIG.mapsUrl)window.open(TEMPLATE_CONFIG.mapsUrl,'_blank');else alert('Tautan Google Maps belum diisi.');};if(id==='gift')document.querySelectorAll('.copy-btn').forEach(b=>b.onclick=()=>copyNumber(b));if(id==='rsvp')wireRsvp();if(id==='people'){const a=$('vnPlayer');duckMusic();a.onplay=duckMusic;a.onpause=restoreMusic;a.onended=restoreMusic}if(id==='chair'){chairJolt();sfx('chair');setTimeout(chairJolt,300)}}
 function copyNumber(btn){const n=btn.dataset.copy,done=()=>{btn.textContent='✓';setTimeout(()=>btn.textContent='COPY',1500)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(n).then(done).catch(()=>fallbackCopy(n,done));else fallbackCopy(n,done)}function fallbackCopy(n,done){const t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}finally{t.remove()}}
@@ -178,6 +187,7 @@ function renderComments(list){
   if(comments.length)showComment(0);else hideComment();
 }
 function loadComments(){
+  if(!RSVP_API_URL)return;
   const cb='__yhaUcapan_'+Date.now()+'_'+Math.random().toString(36).slice(2);
   const script=document.createElement('script');
   window[cb]=data=>{try{renderComments(data&&data.ok?data.ucapan:[])}finally{delete window[cb];script.remove()}};
@@ -188,6 +198,7 @@ function loadComments(){
 $('commentNext').onclick=()=>{sfx('object');nextComment()};
 $('ucapanBtn').onclick=()=>{sfx('object');if($('commentBubble').classList.contains('hidden'))showComment(commentIndex);else hideComment()};
 async function sendUcapanToSheet(name,message){
+  if(!RSVP_API_URL)throw new Error('Endpoint RSVP Jalin belum dikonfigurasi.');
   const body=new URLSearchParams({type:'ucapan',name, message, guestParam:location.search||''});
   await fetch(RSVP_API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});
 }
