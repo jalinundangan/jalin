@@ -220,3 +220,5 @@ body{overflow-x:hidden}
 @media(max-width:800px){.hero:before{animation-duration:16s}.theme-card:hover,.home-tiles a:hover{transform:translateY(-3px)}}
 @media(max-width:560px){.site-header{border-radius:0 0 15px 15px}.hero:after{width:110px;height:110px}.home-tiles a,.theme-card,.price-card{border-radius:4px 22px 4px 22px}.hero-art:hover .invitation-card{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}}
+
+.submit-button{position:relative;overflow:hidden}
