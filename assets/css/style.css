@@ -500,3 +500,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .theme-card{text-decoration:none;color:inherit;display:block}.theme-card:focus-visible{outline:2px solid #8d7652;outline-offset:5px}
+
+/* Catalog preview badge for the imported live demo */
+.theme-demo-link{position:absolute;bottom:31px;z-index:2;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.42);font:700 9px/1 Manrope,Arial,sans-serif;letter-spacing:.13em}
+.theme-card:hover .theme-demo-link{background:rgba(255,255,255,.72)}
