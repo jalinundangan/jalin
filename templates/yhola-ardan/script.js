@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id);
 // Invitation mode: a non-empty ?to= value means personal; otherwise use the neutral public version.
 const TEMPLATE_CONFIG=window.JALIN_TEMPLATE_CONFIG||{};
 const TEMPLATE=window.JALIN_TEMPLATE_CONFIG||{};
+const escapeHTML=value=>String(value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
 const guestParam=new URLSearchParams(location.search).get('to');
 const guest=(guestParam||'').trim();
 const isPersonalInvitation=guest.length>0;
@@ -17,7 +18,6 @@ if(greetingLabel) greetingLabel.textContent=isPersonalInvitation?'TERUNTUK':'KEP
 $('startGuest').textContent=displayGuest;
 
 if(!TEMPLATE_CONFIG.musicUrl){const musicButton=$('musicBtn');if(musicButton)musicButton.style.display='none';}
-const escapeHTML=value=>String(value).replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
 function fillTemplate(value){return String(value||'').replace(/\{\{([A-Za-z0-9_]+)\}\}/g,(_,key)=>escapeHTML(TEMPLATE_CONFIG[key]??''));}
 let audioCtx=null,musicOn=true,currentTrack=1,lampOn=true,started=false,commentIndex=0,commentTimer=null;
 function unlockAudio(){if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});}
