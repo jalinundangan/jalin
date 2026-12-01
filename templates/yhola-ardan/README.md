@@ -1,11 +1,17 @@
-# Tema Jalin — Yhola & Ardan (salinan kerja)
+# Yhola & Ardan — Template Jalin
 
-Salinan kerja dibuat di repository bisnis Jalin; repository pribadi sumber tidak diubah.
+Salinan template demo dari repository sumber Yhola & Ardan. Repository sumber pribadi tidak diubah.
 
-- Kode inti HTML/CSS/JS dan ilustrasi antarmuka sudah dipindahkan.
-- Nama pasangan, keluarga, tanggal, venue, rekening, alamat, tautan sosial, dan RSVP sumber diganti placeholder.
-- Foto asli, rekaman suara, musik, rekening/alamat pribadi, dan endpoint RSVP sumber tidak disalin.
-- RSVP dinonaktifkan sampai endpoint Apps Script Jalin dikonfigurasi.
-- Galeri memakai placeholder netral.
-- Sejumlah ilustrasi PNG masih mengandung lettering visual Yhola & Ardan dan perlu dibuat ulang netral sebelum dijual.
-- Belum terhubung ke generator pesanan/database dan belum siap dipasarkan.
+Preview: https://jalinundangan.github.io/jalin/templates/yhola-ardan/
+
+## Struktur
+- index.html: halaman undangan demo
+- style.css dan script.js: tampilan dan interaksi
+- assets/, gallery/, audio/: aset visual, foto, dan efek suara
+
+## Batasan tahap ini
+- Ini masih salinan demo, bukan generator undangan multi-pesanan.
+- Nama, tanggal, lokasi, rekening, cerita, dan foto masih berisi data demo Yhola & Ardan.
+- Pengiriman RSVP ke endpoint eksternal dinonaktifkan agar tidak mengirim data ke spreadsheet pribadi.
+- File musik latar besar belum disertakan pada tahap impor awal.
+- Sebelum dipakai pelanggan, data harus dipindahkan ke konfigurasi per pesanan dan RSVP harus dihubungkan ke backend Jalin.
