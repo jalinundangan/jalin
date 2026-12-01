@@ -175,3 +175,8 @@
 .jalin-popup-brand{gap:2px;margin:10px auto 1px;padding-top:7px;font-size:9px}
 .jalin-popup-brand img{height:15px;max-width:40px}
 @media(max-width:380px){.jalin-loading-credit>a:first-child img{height:17px;max-width:45px}.jalin-screen-brand img{height:12px;max-width:32px}.jalin-scene-brand img{height:10px;max-width:27px}.jalin-popup-brand img{height:14px;max-width:37px}}
+
+/* Tutorial info popup: show one clear Jalin logo above WhatsApp contact */
+.tutorial-credit .creator-link{display:flex;justify-content:center;width:max-content;margin:8px auto 4px}
+.tutorial-credit .creator-link img{display:block;width:auto;height:30px;max-width:76px;max-height:30px;object-fit:contain;opacity:1;visibility:visible}
+@media(max-width:380px){.tutorial-credit .creator-link img{height:28px;max-width:70px}}
