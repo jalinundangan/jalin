@@ -435,3 +435,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .header-link{max-width:39vw;padding:8px 7px;font-size:8px}
  .hero-copy .primary-link,.hero-copy .text-link{display:flex;width:max-content;max-width:100%;margin:0 0 11px}
 }
+
+
+/* iPhone hero cleanup: remove decorative mockup and keep CTA labels on one line */
+@media(max-width:650px){
+  .hero-art{display:none!important}
+  .header-link:after{content:none!important;display:none!important}
+  .hero-copy .primary-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:nowrap;
+    white-space:nowrap;
+    gap:0;
+    width:auto;
+    max-width:100%;
+    padding:15px 22px;
+    margin:0 0 18px;
+  }
+  .hero-copy .primary-link .ui-arrow{display:none!important}
+  .hero-copy .text-link{
+    display:flex;
+    width:max-content;
+    max-width:100%;
+    align-items:center;
+    margin:0;
+    padding:8px 0;
+    white-space:nowrap;
+  }
+}
+@media(max-width:380px){
+  .hero-copy .primary-link{padding:14px 17px;font-size:10px}
+  .header-link{white-space:nowrap}
+}
