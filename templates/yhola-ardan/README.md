@@ -1,30 +1,25 @@
-# Yhola & Ardan — Template Jalin
+# Tema Jalin — Template undangan interaktif
 
-Template demo interaktif yang disalin ke repository bisnis Jalin. Repository sumber pribadi tidak diubah.
+Salinan kerja dari template interaktif yang disepakati sebagai tema dasar Jalin. Repository pribadi sumber tetap tidak diubah.
 
-- Preview: https://jalinundangan.github.io/jalin/templates/yhola-ardan/
-- Kartu katalog: https://jalinundangan.github.io/jalin/katalog.html
+## Sudah dipindahkan
+- HTML, CSS, JavaScript inti.
+- 53 ilustrasi antarmuka dan aset visual.
+- Preview dapat dibuka dari katalog: `/templates/yhola-ardan/`.
+- Data nama pasangan, keluarga, tanggal, waktu, lokasi, rekening, alamat hadiah, tautan Maps, musik, dan endpoint RSVP disediakan melalui `config.js`.
+- Foto pernikahan, rekaman suara, musik asli, kontak pribadi, rekening, dan alamat pribadi dari repository sumber tidak disertakan.
+- Semua slot foto galeri menggunakan `gallery/placeholder.svg`.
+
+## Batasan sebelum dijual ke pelanggan
+1. Sejumlah ilustrasi PNG masih memiliki lettering visual Yhola & Ardan. Aset ini harus dibuat ulang menjadi versi netral agar identitas pasangan bisa diganti secara utuh.
+2. Generator pesanan belum menulis konfigurasi per order ke `config.js`.
+3. RSVP dan ucapan belum dihubungkan ke Apps Script/database Jalin. Endpoint sengaja kosong agar tidak mengirim data ke layanan sumber.
+4. Foto dan musik harus diisi dari aset yang disediakan pelanggan atau aset berlisensi.
 
 ## File utama
-- `index.html`: halaman undangan.
-- `style.css`: desain dan responsivitas.
-- `script.js`: animasi dan interaksi.
-- `config.js`: data yang dapat diganti untuk tiap pesanan.
-- `assets/`, `gallery/`, `audio/`: gambar, foto, dan efek suara.
-
-## Mengubah data undangan
-Edit `config.js`:
-- `brideName`, `groomName`, dan nama orang tua.
-- `eventDate`, `eventDateShort`, `akadTime`, dan `receptionTime`.
-- `venueName`, `venueAddress`, dan `mapsUrl`.
-- `bankAccount1` sampai `bankAccount3` dan `giftAddress`.
-- `rsvpEndpoint`: tetap kosong sampai endpoint backend Jalin siap.
-- `musicUrl`: opsional; jika kosong, tombol musik disembunyikan.
-
-Data dari konfigurasi sudah dipakai oleh judul pasangan, tanggal, dan konten popup. Foto galeri serta beberapa narasi masih perlu dipindahkan ke konfigurasi dinamis sebelum template dipakai untuk banyak pesanan.
-
-## Status integrasi
-- Preview sudah ditautkan dari halaman katalog.
-- Form RSVP dan ucapan belum terhubung ke database Jalin; endpoint sengaja dibiarkan kosong.
-- Ini belum menjadi generator undangan otomatis multi-pesanan. Sistem pemesanan, penyimpanan data, pembuatan URL unik, dan publikasi per pesanan masih tahap berikutnya.
-- File cadangan dan beberapa aset besar yang tidak dipakai halaman demo tidak disertakan.
+- `index.html` — halaman undangan.
+- `style.css` — tampilan dan animasi.
+- `script.js` — interaksi.
+- `config.js` — konfigurasi per pesanan.
+- `assets/` — ilustrasi.
+- `gallery/placeholder.svg` — gambar sementara.
