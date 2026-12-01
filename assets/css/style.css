@@ -85,3 +85,12 @@ footer{background:#eee7dc;border-color:#ded1c0}
 .about-page{max-width:900px}.about-page h2{font-size:38px}.about-page p{max-width:700px;color:var(--muted);font-size:14px;line-height:2;margin:20px 0 30px}
 @media(max-width:850px){.header-nav{gap:10px;margin-right:12px}.header-nav a{font-size:9px}.feature-page{grid-template-columns:1fr 1fr}.price-page{grid-template-columns:1fr .7fr;gap:25px}}
 @media(max-width:650px){.site-header{flex-wrap:wrap;gap:10px}.header-nav{order:3;width:100%;overflow-x:auto;margin:5px 0 0;padding:8px 0}.header-nav a{font-size:10px}.header-link{margin-left:auto}.home-tiles,.feature-page,.price-page{grid-template-columns:1fr}.home-tiles a{min-height:auto}.page-hero{padding:65px 25px 45px}.home-intro,.catalog-page,.feature-page,.price-page,.steps-page,.help-page,.about-page{padding:55px 22px}.catalog-note,.price-card{padding:27px 20px}.text-link{margin:18px 0 0;display:block}.home-cta{padding:60px 20px}}
+
+/* Original Jalin wordmark */
+.brand-mark,.brand>span:last-child{display:none!important}
+.brand:after{content:"";display:block;width:142px;height:42px;background:url("../images/jalin-logo.svg") center/contain no-repeat}
+footer .brand:after{width:128px;height:38px}
+.jalin-welcome-inner{gap:12px}
+.jalin-welcome-logo{display:block;width:min(290px,68vw);height:auto;max-height:120px;object-fit:contain}
+.jalin-welcome-caption{margin-top:3px}
+@media(max-width:600px){.brand:after{width:112px;height:34px}footer .brand:after{width:108px;height:32px}}
