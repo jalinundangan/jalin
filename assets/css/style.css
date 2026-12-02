@@ -576,3 +576,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .theme-price-current{color:#8e6c43;font:600 21px/1 var(--serif)}
 .theme-price-discount{padding:4px 7px;border-radius:2px;background:#8e6c43;color:#fff;font-size:8px;font-weight:800;letter-spacing:.06em}
 @media(max-width:560px){.promo-dialog{padding:34px 22px 25px}.promo-current{font-size:42px}.promo-overlay{padding:14px}}
+
+/* Customer confidence, payment and privacy pages */
+.jalin-proof-section,.jalin-payment-info,.privacy-page{padding:76px max(8vw,26px);background:#f1eee6}
+.jalin-proof-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:center}
+.jalin-proof-card{padding:30px 34px;background:#fffdfa;border:1px solid var(--line);max-width:620px}
+.jalin-proof-label{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--olive)}
+.jalin-proof-card h3{font:500 28px/1.2 var(--serif);margin:8px 0}
+.jalin-proof-card p:last-child,.jalin-payment-info p,.privacy-page p{color:var(--muted);font-size:13px}
+.jalin-payment-info{background:#fffdfa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.jalin-payment-info h2,.privacy-page h2{font:500 clamp(30px,3.5vw,42px)/1.15 var(--serif);margin:0 0 18px}
+.jalin-payment-info h2 em{color:var(--olive);font-weight:500}
+.jalin-payment-info p{max-width:760px}
+.jalin-payment-info p strong{color:var(--ink)}
+.privacy-page{display:grid;gap:22px;background:transparent;max-width:1000px;margin:0 auto}
+.privacy-page article{padding:24px 28px;background:#fffdfa;border:1px solid var(--line)}
+.privacy-page h2{font-size:25px;margin:0 0 8px}
+.privacy-page p{margin:0 0 10px}
+.privacy-updated{font-size:11px!important}
+@media(max-width:760px){.jalin-proof-section{grid-template-columns:1fr;gap:24px}.jalin-proof-section,.jalin-payment-info,.privacy-page{padding:55px 22px}.jalin-proof-card{padding:24px}}
