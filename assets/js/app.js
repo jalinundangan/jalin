@@ -4,6 +4,7 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
   if (!form) return;
+
   const frame = document.getElementById("jalinSubmitFrame");
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
@@ -11,12 +12,25 @@
   const themeSelect = form.elements.theme_id;
   const briefField = document.getElementById("briefField");
   const briefInput = form.elements.custom_brief;
+  const eventDate = form.elements.event_date;
+  const startTime = form.elements.start_time;
+  const endTime = form.elements.end_time;
   const requestedTheme = new URLSearchParams(window.location.search).get("theme");
   const themeAliases = { "yh ola-ardan": "taman", "yh ola_ardan": "taman", "yh ola": "taman", "yhola-ardan": "taman" };
   const normalizedRequestedTheme = requestedTheme ? (themeAliases[requestedTheme.toLowerCase()] || requestedTheme.toLowerCase()) : "";
   if (themeSelect && normalizedRequestedTheme && [...themeSelect.options].some(o => o.value === normalizedRequestedTheme)) {
     themeSelect.value = normalizedRequestedTheme;
   }
+
+  function jakartaToday() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const part = Object.fromEntries(parts.map(p => [p.type, p.value]));
+    return part.year + "-" + part.month + "-" + part.day;
+  }
+  if (eventDate) eventDate.min = jakartaToday();
+
   function syncThemeChoice() {
     const isCustom = !themeSelect || themeSelect.value === "custom";
     if (briefField) briefField.hidden = !isCustom;
@@ -24,6 +38,29 @@
   }
   if (themeSelect) themeSelect.addEventListener("change", syncThemeChoice);
   syncThemeChoice();
+
+  function validateEventTime() {
+    if (!startTime || !endTime) return true;
+    startTime.setCustomValidity("");
+    endTime.setCustomValidity("");
+    const start = startTime.value;
+    const end = endTime.value;
+    if (!!start !== !!end) {
+      const message = "Isi waktu mulai dan waktu selesai, atau kosongkan keduanya.";
+      if (!start) startTime.setCustomValidity(message);
+      if (!end) endTime.setCustomValidity(message);
+      return false;
+    }
+    if (start && end && end <= start) {
+      endTime.setCustomValidity("Waktu selesai harus setelah waktu mulai.");
+      return false;
+    }
+    return true;
+  }
+  [eventDate, startTime, endTime].filter(Boolean).forEach(field => {
+    field.addEventListener("change", validateEventTime);
+    field.addEventListener("input", validateEventTime);
+  });
 
   function showStatus(message, type) {
     statusBox.textContent = message;
@@ -43,6 +80,8 @@
     if (event.data.success) {
       showStatus("Pesanan berhasil diterima. Simpan ID pesanan kamu: " + event.data.order_id + ". Admin Jalin akan menghubungi kamu untuk langkah berikutnya.", "success");
       form.reset();
+      if (eventDate) eventDate.min = jakartaToday();
+      syncThemeChoice();
       window.location.hash = "pesan";
     } else {
       showStatus(event.data.message || "Pesanan belum berhasil dikirim. Silakan coba lagi atau hubungi admin.", "error");
@@ -52,11 +91,17 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (waiting) return;
+    if (!validateEventTime()) {
+      endTime && endTime.reportValidity();
+      startTime && startTime.reportValidity();
+      return;
+    }
     if (!form.reportValidity()) return;
     if (!form.elements.consent.checked) {
       showStatus("Centang persetujuan penggunaan data sebelum mengirim pesanan.", "error");
       return;
     }
+
     waiting = true;
     submitButton.disabled = true;
     submitButton.querySelector("span").textContent = "Mengirim pesanan…";
