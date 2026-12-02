@@ -2,7 +2,7 @@
    Values come from SETTINGS through the public Apps Script JSONP endpoint. */
 (function () {
   "use strict";
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycby8wNIUIpdAhh4JsxuBjV_tPyQYjFcIeC2Kha9HV494Lfk8QA1aiVOnWIK4qV1NBufu/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxkv9MRuaK4nKhGDHQ2_Pr_dlpqTQWGJstpoQxUECu0-kpmeMpJB55jhwmeFfwHxA/exec";
   var fallback = {price_regular:500000,price_sale:400000,promo_active:true,promo_name:"PROMO SPESIAL JALIN",promo_headline:"Hari istimewamu, harga spesial.",promo_description:"Semua tema undangan digital Jalin sekarang bisa didapatkan dengan harga promo.",discount_percent:20,saving:100000};
   var settled = false;
   var popup = document.querySelector(".promo-overlay");
