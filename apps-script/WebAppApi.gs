@@ -24,6 +24,7 @@ function doPost(e) {
     const raw = e && e.parameter ? e.parameter.payload : "";
     if (!raw) throw new Error("Data pesanan tidak ditemukan.");
     const data = JSON.parse(raw);
+    if (data && data.action) return halamanHasilJalin_(prosesDashboardJalin_(data));
 
     // Simple honeypot. This is an anti-bot signal, not a substitute for CAPTCHA.
     if (data.website && String(data.website).trim()) {
