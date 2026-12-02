@@ -210,6 +210,6 @@
       submitButton.disabled = false;
       submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
       showStatus("Belum ada konfirmasi dari server. Coba muat ulang halaman; jika pesanan sudah masuk, jangan kirim ulang. Hubungi admin untuk pengecekan.", "error");
-    }, 25000);
+    }, 60000);
   });
 })();
