@@ -64,6 +64,7 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("Jalin Undangan")
     .addItem("Siapkan / periksa database", "setupJalinDatabase")
+    .addItem("Buka pengaturan harga & promo", "bukaPengaturanHargaJalin")
     .addToUi();
 }
 
@@ -111,6 +112,7 @@ function setupJalinDatabase() {
   });
 
   applyDropdowns_(ss);
+  siapkanPengaturanHargaJalin_(ss);
   SpreadsheetApp.flush();
 
   const message = [
@@ -172,4 +174,71 @@ function setListValidation_(ss, sheetName, headerName, values) {
 
   sheet.getRange(2, column, Math.max(sheet.getMaxRows() - 1, 1), 1)
     .setDataValidation(rule);
+}
+
+
+/**
+ * Pengaturan publik disimpan di SETTINGS agar admin bisa mengubahnya tanpa coding.
+ * Nilai awal hanya ditambahkan jika key belum ada; perubahan admin tidak ditimpa.
+ */
+function siapkanPengaturanHargaJalin_(ss) {
+  const sheet = ss.getSheetByName("SETTINGS");
+  if (!sheet) throw new Error("Sheet SETTINGS tidak ditemukan.");
+  const defaults = [
+    ["price_regular", "500000", "Harga normal paket dalam Rupiah"],
+    ["price_sale", "400000", "Harga promo paket dalam Rupiah"],
+    ["promo_active", "TRUE", "TRUE untuk aktif, FALSE untuk nonaktif"],
+    ["promo_name", "PROMO SPESIAL JALIN", "Nama promo yang tampil di website"],
+    ["promo_headline", "Hari istimewamu, harga spesial.", "Judul popup promo"],
+    ["promo_description", "Semua tema undangan digital Jalin sekarang bisa didapatkan dengan harga promo.", "Deskripsi singkat promo"],
+    ["promo_start", "", "Tanggal mulai promo (YYYY-MM-DD), kosong berarti tanpa batas awal"],
+    ["promo_end", "", "Tanggal akhir promo (YYYY-MM-DD), kosong berarti tanpa batas akhir"],
+    ["promo_all_themes", "TRUE", "TRUE untuk semua tema, FALSE untuk tema tertentu (pengembangan lanjutan)"]
+  ];
+  const last = sheet.getLastRow();
+  const existing = last > 1
+    ? sheet.getRange(2, 1, last - 1, 1).getDisplayValues().flat()
+    : [];
+  const known = {};
+  existing.forEach(function(key, i) { if (key) known[String(key).trim()] = i + 2; });
+  defaults.forEach(function(row) {
+    if (!known[row[0]]) sheet.appendRow([row[0], row[1], row[2], new Date()]);
+  });
+  sheet.setFrozenRows(1);
+  sheet.autoResizeColumns(1, 4);
+}
+
+function bukaPengaturanHargaJalin() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("SETTINGS");
+  if (!sheet) throw new Error("Jalankan setupJalinDatabase() terlebih dahulu.");
+  ss.setActiveSheet(sheet);
+}
+
+function ambilPengaturanPublikJalin_() {
+  const ss = SpreadsheetApp.openById("1VXIFlWkoxiK2lNtxnmMJ2lUnd3G_3dH8huN2YQtbWVE");
+  const sheet = ss.getSheetByName("SETTINGS");
+  const values = {};
+  if (sheet && sheet.getLastRow() > 1) {
+    sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getDisplayValues()
+      .forEach(function(row) { if (row[0]) values[String(row[0]).trim()] = String(row[1]).trim(); });
+  }
+  const regular = Math.max(0, Number(values.price_regular) || 500000);
+  const sale = Math.max(0, Number(values.price_sale) || 400000);
+  const activeValue = String(values.promo_active || "TRUE").toUpperCase();
+  const active = activeValue === "TRUE" || activeValue === "1" || activeValue === "YES";
+  const today = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd");
+  const starts = values.promo_start || "";
+  const ends = values.promo_end || "";
+  const inDateRange = (!starts || today >= starts) && (!ends || today <= ends);
+  return {
+    price_regular: regular,
+    price_sale: sale,
+    promo_active: active && inDateRange && sale < regular,
+    promo_name: values.promo_name || "PROMO SPESIAL JALIN",
+    promo_headline: values.promo_headline || "Hari istimewamu, harga spesial.",
+    promo_description: values.promo_description || "Semua tema undangan digital Jalin sekarang bisa didapatkan dengan harga promo.",
+    discount_percent: regular > 0 && sale < regular ? Math.round((regular - sale) / regular * 100) : 0,
+    saving: Math.max(0, regular - sale)
+  };
 }
