@@ -97,6 +97,23 @@
       whatsappLink.style.textDecoration = "none";
       statusBox.appendChild(document.createElement("br"));
       statusBox.appendChild(whatsappLink);
+      const accessToken = String(event.data.customer_access_token || "");
+      if (accessToken) {
+        const accountLink = document.createElement("a");
+        accountLink.href = "akun.html?access=" + encodeURIComponent(accessToken);
+        accountLink.textContent = "Lihat Dashboard Pesanan";
+        accountLink.style.display = "inline-block";
+        accountLink.style.marginTop = "10px";
+        accountLink.style.marginLeft = "10px";
+        accountLink.style.padding = "12px 18px";
+        accountLink.style.borderRadius = "999px";
+        accountLink.style.background = "#594431";
+        accountLink.style.color = "#ffffff";
+        accountLink.style.fontWeight = "700";
+        accountLink.style.textDecoration = "none";
+        statusBox.appendChild(document.createElement("br"));
+        statusBox.appendChild(accountLink);
+      }
       form.reset();
       if (eventDate) eventDate.min = jakartaToday();
       syncThemeChoice();
