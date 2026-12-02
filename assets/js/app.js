@@ -78,7 +78,25 @@
     submitButton.disabled = false;
     submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
     if (event.data.success) {
-      showStatus("Pesanan berhasil diterima. Simpan ID pesanan kamu: " + event.data.order_id + ". Admin Jalin akan menghubungi kamu untuk langkah berikutnya.", "success");
+      const orderId = String(event.data.order_id || "");
+      const customerName = val("customer_name");
+      const whatsappMessage = "Halo Admin Jalin, saya sudah mengisi formulir pemesanan undangan.\nNama: " + customerName + "\nID Pesanan: " + orderId + "\nMohon info langkah selanjutnya.";
+      showStatus("Pesanan berhasil diterima. ID pesanan kamu: " + orderId + ". Klik tombol WhatsApp di bawah untuk mengirim konfirmasi ke admin Jalin.", "success");
+      const whatsappLink = document.createElement("a");
+      whatsappLink.href = "https://wa.me/62881081180300?text=" + encodeURIComponent(whatsappMessage);
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+      whatsappLink.textContent = "Lanjutkan ke WhatsApp Admin";
+      whatsappLink.style.display = "inline-block";
+      whatsappLink.style.marginTop = "12px";
+      whatsappLink.style.padding = "12px 18px";
+      whatsappLink.style.borderRadius = "999px";
+      whatsappLink.style.background = "#1f8f55";
+      whatsappLink.style.color = "#ffffff";
+      whatsappLink.style.fontWeight = "700";
+      whatsappLink.style.textDecoration = "none";
+      statusBox.appendChild(document.createElement("br"));
+      statusBox.appendChild(whatsappLink);
       form.reset();
       if (eventDate) eventDate.min = jakartaToday();
       syncThemeChoice();
