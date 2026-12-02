@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf7f1"><meta name="description" content="Jalin Undangan — undangan pernikahan digital yang personal dan berkesan."><title>Undangan Pernikahan Digital | Jalin Undangan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css?v=jalin-icons-20261201"><style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf7f1"><meta name="description" content="Jalin Undangan — undangan pernikahan digital yang personal dan berkesan."><title>Undangan Pernikahan Digital | Jalin Undangan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css?v=jalin-promo-20261202"><style>
 #jalin-welcome{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#faf7f1;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
 #jalin-welcome.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 .jalin-welcome-inner{display:flex;flex-direction:column;align-items:center;gap:20px;animation:jalin-arrive .9s ease both}
@@ -43,5 +43,23 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
   window.addEventListener('resize',function(){if(window.innerWidth>650)closeMenu();},{passive:true});
   document.addEventListener('click',function(e){if(!header.contains(e.target))closeMenu();});
+})();
+</script><script>
+(function(){
+  var seen=false;
+  try{seen=sessionStorage.getItem('jalinPromoSeen')==='1';}catch(e){}
+  if(seen)return;
+  var overlay=document.createElement('div');
+  overlay.className='promo-overlay';
+  overlay.setAttribute('aria-hidden','true');
+  overlay.innerHTML='<section class="promo-dialog" role="dialog" aria-modal="true" aria-labelledby="jalinPromoTitle"><button class="promo-close" type="button" aria-label="Tutup promo">&times;</button><p class="promo-kicker">PROMO SPESIAL JALIN</p><h2 id="jalinPromoTitle">Hari istimewamu, harga spesial.</h2><p class="promo-copy">Semua tema undangan digital Jalin sekarang bisa didapatkan dengan harga promo.</p><div class="promo-pricebox"><p class="promo-old">Rp500.000</p><p class="promo-current">Rp400.000</p><span class="promo-save">DISKON 20% · HEMAT Rp100.000</span></div><p class="promo-perks">Bebas request desain & lagu · Revisi sepuasnya<br>6–8 foto prewedding · Voice note · Akses 1 tahun</p><a class="promo-action" href="pesan.html">KLAIM HARGA PROMO</a><button class="promo-later" type="button">Nanti saja</button></section>';
+  document.body.appendChild(overlay);
+  function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');try{sessionStorage.setItem('jalinPromoSeen','1');}catch(e){}}
+  overlay.querySelector('.promo-close').addEventListener('click',close);
+  overlay.querySelector('.promo-later').addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  overlay.querySelector('.promo-action').addEventListener('click',function(){try{sessionStorage.setItem('jalinPromoSeen','1');}catch(e){}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-open'))close();});
+  window.setTimeout(function(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');},900);
 })();
 </script></body></html>
