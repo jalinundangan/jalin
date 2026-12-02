@@ -49,3 +49,8 @@ Di Google Sheets, buka sheet `SETTINGS` dan edit kolom `setting_value`:
 - `promo_start` / `promo_end`: tanggal `YYYY-MM-DD`; kosong berarti tanpa batas tanggal.
 
 Website akan menampilkan perubahan harga pada popup, halaman harga, dan kartu katalog. Harga transaksi disalin sebagai snapshot ke detail aktivitas order saat pesanan diterima, sehingga perubahan harga berikutnya tidak mengubah harga pesanan lama. Sheet SETTINGS jangan dibagikan ke publik; endpoint website hanya mengirimkan data harga dan teks promo yang memang bersifat publik.
+
+
+## Dashboard Admin dan Customer
+
+Source code dashboard tersedia di `admin.html`, `akun.html`, `assets/js/dashboard.js`, `assets/css/dashboard.css`, dan `apps-script/DashboardApi.gs`. Dashboard belum aktif sampai file Apps Script dipasang, Script Property `JALIN_ADMIN_PASSWORD` diatur, dan Web App diterbitkan ulang. Ikuti [Panduan Aktivasi Dashboard](PANDUAN-DASHBOARD.md). Customer menerima tautan pribadi setelah pesanan baru berhasil disimpan; pesanan lama tidak otomatis memiliki tautan tersebut.
