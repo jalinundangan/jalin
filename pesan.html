@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf7f1"><meta name="description" content="Formulir pemesanan undangan digital Jalin."><title>Pemesanan Undangan | Jalin Undangan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css?v=jalin-promo-20261202"></head><body><header class="site-header"><a class="brand" href="index.html" aria-label="Jalin Undangan"><img class="brand-logo" src="assets/images/jalin-logo.png?v=4" onerror="this.onerror=null;this.src='assets/images/jalin-logo.svg?v=4'" alt="Jalin Undangan"></a><nav class="header-nav" id="jalinMobileNav"><a href="index.html">Beranda</a><a href="katalog.html">Katalog Tema</a><a href="fitur.html">Fitur</a><a href="harga.html">Harga</a><a href="cara-pesan.html">Cara Pesan</a><a href="bantuan.html">Bantuan</a></nav><a class="header-link" href="pesan.html">Pesan Sekarang</a><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="jalinMobileNav"><span></span><span></span></button></header><main>    <section class="order-section" id="pesan">
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf7f1"><meta name="description" content="Formulir pemesanan undangan digital Jalin."><title>Pemesanan Undangan | Jalin Undangan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css?v=jalin-theme-dropdown-20261202"></head><body><header class="site-header"><a class="brand" href="index.html" aria-label="Jalin Undangan"><img class="brand-logo" src="assets/images/jalin-logo.png?v=4" onerror="this.onerror=null;this.src='assets/images/jalin-logo.svg?v=4'" alt="Jalin Undangan"></a><nav class="header-nav" id="jalinMobileNav"><a href="index.html">Beranda</a><a href="katalog.html">Katalog Tema</a><a href="fitur.html">Fitur</a><a href="harga.html">Harga</a><a href="cara-pesan.html">Cara Pesan</a><a href="bantuan.html">Bantuan</a></nav><a class="header-link" href="pesan.html">Pesan Sekarang</a><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="jalinMobileNav"><span></span><span></span></button></header><main>    <section class="order-section" id="pesan">
       <div class="order-heading">
         <p class="eyebrow">MULAI DARI SINI</p>
         <h2>Ceritakan rencana<br><em>hari bahagiamu.</em></h2>
@@ -16,16 +16,20 @@
 
         <div class="form-divider"></div>
         <div class="form-section-title"><span>02</span><div><h3>Pilih tema undangan</h3><p>Pilih template yang tersedia atau ajukan desain custom.</p></div></div>
-        <fieldset class="service-choice">
-          <label class="service-option selected">
-            <input type="radio" name="service_type" value="template" checked>
-            <span class="radio-mark"></span><span><strong>Interactive Wedding — Yhola & Ardan</strong><small>Template interaktif dengan storytelling, galeri, RSVP, dan hadiah. Data contoh akan diganti dengan data pasangan.</small></span><span class="option-tag">TEMA 01</span>
-          </label>
-          <label class="service-option">
-            <input type="radio" name="service_type" value="custom">
-            <span class="radio-mark"></span><span><strong>Desain Custom</strong><small>Undangan dirancang berdasarkan arahan dan referensi kalian.</small></span><span class="option-tag">CUSTOM</span>
-          </label>
-        </fieldset>
+        <label class="field field-full"><span>Tema undangan <b>*</b></span>
+          <select name="theme_id" id="themeSelect" required>
+            <option value="">Pilih tema undangan</option>
+            <option value="taman">01 — Taman (Yhola &amp; Ardan)</option>
+            <option value="dokter">02 — Dokter</option>
+            <option value="polisi-bhayangkari">03 — Polisi &amp; Bhayangkari</option>
+            <option value="tni-persit">04 — TNI &amp; Persit</option>
+            <option value="adat-jawa">05 — Adat Jawa</option>
+            <option value="adat-sunda">06 — Adat Sunda</option>
+            <option value="nasional">07 — Nasional</option>
+            <option value="mewah">08 — Mewah</option>
+            <option value="custom">Desain Custom</option>
+          </select>
+        </label>
         <label class="field field-full" id="briefField"><span>Ceritakan desain yang kamu inginkan</span><textarea name="custom_brief" rows="4" maxlength="1500" placeholder="Contoh: nuansa garden, warna sage dan ivory, tipografi elegan. Boleh sertakan tautan referensi desain."></textarea><small class="field-hint">Wajib diisi jika memilih desain custom.</small></label>
 
         <div class="form-divider"></div>
