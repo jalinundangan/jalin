@@ -93,13 +93,23 @@ function simpanPesananJalin(data) {
       ]);
     });
 
+    const pricing = ambilPengaturanPublikJalin_();
+    const orderPriceSnapshot = {
+      price_regular: pricing.price_regular,
+      price_final: pricing.promo_active ? pricing.price_sale : pricing.price_regular,
+      promo_active: pricing.promo_active,
+      promo_name: pricing.promo_active ? pricing.promo_name : "",
+      discount_percent: pricing.promo_active ? pricing.discount_percent : 0,
+      currency: "IDR",
+      captured_at: timestamp
+    };
     activitySheet.appendRow([
       "ACT-" + Utilities.getUuid().slice(0, 8).toUpperCase(),
       orderId,
       "system",
       "order-service",
       "order_submitted",
-      "Pesanan dibuat melalui formulir website Jalin Undangan.",
+      JSON.stringify({ message: "Pesanan dibuat melalui formulir website Jalin Undangan.", pricing: orderPriceSnapshot }),
       timestamp
     ]);
 
