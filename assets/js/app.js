@@ -10,6 +10,8 @@
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
   let activeRequestId = "";
+  let timeoutHandle = 0;
+
   function createRequestId() {
     return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
       ("jalin-" + Date.now() + "-" + Math.random().toString(16).slice(2));
@@ -80,6 +82,8 @@
   window.addEventListener("message", (event) => {
     if (!event.data || event.data.type !== "JALIN_ORDER_RESULT" ||
         !activeRequestId || event.data.request_id !== activeRequestId) return;
+    if (timeoutHandle) window.clearTimeout(timeoutHandle);
+    timeoutHandle = 0;
     activeRequestId = "";
     waiting = false;
     submitButton.disabled = false;
@@ -203,13 +207,12 @@
     transport.submit();
     transport.remove();
 
-    window.setTimeout(() => {
-      if (!waiting) return;
-      waiting = false;
-      activeRequestId = "";
-      submitButton.disabled = false;
-      submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
-      showStatus("Belum ada konfirmasi dari server. Coba muat ulang halaman; jika pesanan sudah masuk, jangan kirim ulang. Hubungi admin untuk pengecekan.", "error");
-    }, 60000);
+    timeoutHandle = window.setTimeout(() => {
+      if (!waiting || !activeRequestId) return;
+      // Keep the request ID active and the submit button locked: Apps Script may
+      // finish writing after the browser's wait threshold. This prevents a
+      // second click from creating a duplicate order and still accepts a late reply.
+      showStatus("Server belum memberi konfirmasi setelah 90 detik. Pesanan mungkin sudah tersimpan. Jangan kirim ulang dulu; hubungi admin untuk mengecek status. Jika server membalas terlambat, hasilnya akan tetap muncul di sini.", "error");
+    }, 90000);
   });
 })();
