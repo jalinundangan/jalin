@@ -7,8 +7,10 @@
   function request(payload){
     return new Promise((resolve,reject)=>{
       if(!frame) return reject(new Error("Komponen koneksi tidak tersedia."));
+      const requestId=(window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        ("jalin-" + Date.now() + "-" + Math.random().toString(16).slice(2));
       const onMessage=(event)=>{
-        if(event.source!==frame.contentWindow || !event.data || event.data.type!=="JALIN_ORDER_RESULT") return;
+        if(!event.data || event.data.type!=="JALIN_ORDER_RESULT" || event.data.request_id!==requestId) return;
         window.removeEventListener("message",onMessage);
         clearTimeout(timer);
         if(event.data.success) resolve(event.data);
@@ -18,7 +20,7 @@
       window.addEventListener("message",onMessage);
       const form=document.createElement("form");
       form.method="POST"; form.action=ENDPOINT; form.target="jalinDashboardFrame"; form.style.display="none";
-      const input=document.createElement("input"); input.type="hidden"; input.name="payload"; input.value=JSON.stringify(payload);
+      const input=document.createElement("input"); input.type="hidden"; input.name="payload"; input.value=JSON.stringify(Object.assign({},payload,{request_id:requestId}));
       form.appendChild(input); document.body.appendChild(form); form.submit(); form.remove();
     });
   }
