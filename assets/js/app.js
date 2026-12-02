@@ -9,6 +9,11 @@
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
+  let activeRequestId = "";
+  function createRequestId() {
+    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+      ("jalin-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+  }
   const themeSelect = form.elements.theme_id;
   const briefField = document.getElementById("briefField");
   const briefInput = form.elements.custom_brief;
@@ -73,7 +78,9 @@
   }
 
   window.addEventListener("message", (event) => {
-    if (event.source !== frame.contentWindow || !event.data || event.data.type !== "JALIN_ORDER_RESULT") return;
+    if (!event.data || event.data.type !== "JALIN_ORDER_RESULT" ||
+        !activeRequestId || event.data.request_id !== activeRequestId) return;
+    activeRequestId = "";
     waiting = false;
     submitButton.disabled = false;
     submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
@@ -144,7 +151,9 @@
 
     const selectedTheme = val("theme_id");
     const selectedService = selectedTheme === "custom" ? "custom" : "template";
+    activeRequestId = createRequestId();
     const payload = {
+      request_id: activeRequestId,
       customer: {
         full_name: val("customer_name"),
         whatsapp: val("whatsapp"),
@@ -197,6 +206,7 @@
     window.setTimeout(() => {
       if (!waiting) return;
       waiting = false;
+      activeRequestId = "";
       submitButton.disabled = false;
       submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
       showStatus("Belum ada konfirmasi dari server. Coba muat ulang halaman; jika pesanan sudah masuk, jangan kirim ulang. Hubungi admin untuk pengecekan.", "error");
