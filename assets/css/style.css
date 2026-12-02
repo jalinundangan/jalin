@@ -540,3 +540,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .feature-page article,.steps-page article{grid-template-columns:44px minmax(0,1fr);gap:13px}
  .home-tiles a>.jalin-icon{width:44px;height:44px}
 }
+
+
+/* Pricing package and promotional price */
+.price-tag{margin:25px 0 28px;padding:22px 24px;background:#f5efe6;border:1px solid var(--line)}
+.price-discount{display:inline-block;padding:6px 11px;background:var(--gold-deep);color:#fff;font-size:10px;font-weight:800;letter-spacing:.12em}
+.price-old{margin:13px 0 0;color:var(--muted);font-size:14px;text-decoration:line-through}
+.price-current{margin:0;color:var(--gold-deep);font:600 clamp(36px,5vw,48px)/1.15 var(--serif)}
+.price-saving{margin:4px 0 0;color:var(--muted);font-size:12px}
+.included-title{margin:24px 0 5px;font:500 23px var(--serif)}
+.price-card ul.package-includes{padding-left:20px;line-height:1.9;font-size:13px}
+.price-card ul.package-includes li{padding:3px 0}
+@media(max-width:650px){.price-card{padding:26px 22px}.price-tag{padding:18px}}
