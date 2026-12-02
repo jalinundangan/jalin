@@ -33,3 +33,19 @@ Formulir website saat ini menerima permintaan **Desain Custom**. Tidak ada tema 
 - Jangan publikasikan spreadsheet pusat.
 - Jangan memasukkan kata sandi atau token admin ke frontend.
 - Uji pengiriman dengan data percobaan sebelum membagikan website ke pelanggan.
+
+
+## Pengaturan harga dan promo tanpa coding
+
+Harga publik website dibaca dari sheet `SETTINGS` pada spreadsheet pusat. Setelah memperbarui file Apps Script dari folder `apps-script/` dan menerbitkan deployment Web App versi baru, jalankan `setupJalinDatabase()` sekali. Fungsi ini menambahkan nilai awal hanya untuk key yang belum ada; nilai yang sudah diedit admin tidak ditimpa.
+
+Di Google Sheets, buka sheet `SETTINGS` dan edit kolom `setting_value`:
+- `price_regular`: harga normal (angka Rupiah, tanpa titik).
+- `price_sale`: harga promo (angka Rupiah, tanpa titik).
+- `promo_active`: `TRUE` atau `FALSE`.
+- `promo_name`: nama promo.
+- `promo_headline`: judul popup.
+- `promo_description`: deskripsi popup.
+- `promo_start` / `promo_end`: tanggal `YYYY-MM-DD`; kosong berarti tanpa batas tanggal.
+
+Website akan menampilkan perubahan harga pada popup, halaman harga, dan kartu katalog. Harga transaksi disalin sebagai snapshot ke detail aktivitas order saat pesanan diterima, sehingga perubahan harga berikutnya tidak mengubah harga pesanan lama. Sheet SETTINGS jangan dibagikan ke publik; endpoint website hanya mengirimkan data harga dan teks promo yang memang bersifat publik.
