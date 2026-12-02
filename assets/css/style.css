@@ -552,3 +552,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .price-card ul.package-includes{padding-left:20px;line-height:1.9;font-size:13px}
 .price-card ul.package-includes li{padding:3px 0}
 @media(max-width:650px){.price-card{padding:26px 22px}.price-tag{padding:18px}}
+
+
+/* Site-wide Jalin promotional modal */
+.promo-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(30,25,20,.58);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.promo-overlay.is-open{opacity:1;visibility:visible}
+.promo-dialog{position:relative;width:min(100%,440px);padding:36px 32px 30px;background:#fbf8f2;border:1px solid #d8c5a8;box-shadow:0 25px 90px #17120d55;text-align:center;transform:translateY(14px) scale(.98);transition:transform .25s}
+.promo-overlay.is-open .promo-dialog{transform:translateY(0) scale(1)}
+.promo-close{position:absolute;top:12px;right:13px;width:34px;height:34px;border:1px solid #e1d6c8;border-radius:50%;background:transparent;color:#675743;font-size:21px;line-height:1;cursor:pointer}
+.promo-kicker{margin:0 0 12px;color:#94754c;font-size:10px;font-weight:800;letter-spacing:.2em}
+.promo-dialog h2{margin:0 auto 10px;max-width:340px;color:#30291f;font:500 clamp(30px,7vw,39px)/1.05 var(--serif)}
+.promo-copy{margin:0 auto 18px;max-width:330px;color:#796e60;font-size:12px;line-height:1.8}
+.promo-pricebox{margin:0 auto 18px;padding:17px;background:#f1e8db;border:1px solid #e3d5c1}
+.promo-old{margin:0;color:#81786d;font-size:14px;text-decoration:line-through}
+.promo-current{margin:0;color:#8e6c43;font:600 47px/1.1 var(--serif)}
+.promo-save{display:inline-block;margin-top:7px;padding:5px 10px;background:#8e6c43;color:#fff;font-size:9px;font-weight:800;letter-spacing:.13em}
+.promo-perks{margin:0 auto 20px;color:#675d50;font-size:11px;line-height:1.9}
+.promo-action{display:block;padding:14px 18px;background:#30291f;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.1em;transition:background .2s}
+.promo-action:hover{background:#8e6c43}
+.promo-later{margin:14px 0 0;padding:5px 10px;border:0;background:transparent;color:#857969;font-size:11px;text-decoration:underline;cursor:pointer}
+.theme-price{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:0 8px 13px}
+.theme-price-old{color:#898075;font-size:10px;text-decoration:line-through}
+.theme-price-current{color:#8e6c43;font:600 21px/1 var(--serif)}
+.theme-price-discount{padding:4px 7px;border-radius:2px;background:#8e6c43;color:#fff;font-size:8px;font-weight:800;letter-spacing:.06em}
+@media(max-width:560px){.promo-dialog{padding:34px 22px 25px}.promo-current{font-size:42px}.promo-overlay{padding:14px}}
