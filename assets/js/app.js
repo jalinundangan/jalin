@@ -9,6 +9,11 @@
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
+  let activeRequestId = "";
+  function createRequestId() {
+    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+      ("jalin-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+  }
   const themeSelect = form.elements.theme_id;
   const briefField = document.getElementById("briefField");
   const briefInput = form.elements.custom_brief;
@@ -22,7 +27,6 @@
     themeSelect.value = normalizedRequestedTheme;
   }
 
-  // Tanggal acara minimal hari ini menurut zona waktu Jakarta.
   function jakartaToday() {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
@@ -74,7 +78,9 @@
   }
 
   window.addEventListener("message", (event) => {
-    if (event.source !== frame.contentWindow || !event.data || event.data.type !== "JALIN_ORDER_RESULT") return;
+    if (!event.data || event.data.type !== "JALIN_ORDER_RESULT" ||
+        !activeRequestId || event.data.request_id !== activeRequestId) return;
+    activeRequestId = "";
     waiting = false;
     submitButton.disabled = false;
     submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
@@ -82,7 +88,7 @@
       const orderId = String(event.data.order_id || "");
       const customerName = val("customer_name");
       const whatsappMessage = "Halo Admin Jalin, saya sudah mengisi formulir pemesanan undangan.\nNama: " + customerName + "\nID Pesanan: " + orderId + "\nMohon info langkah selanjutnya.";
-      showStatus("Pesanan berhasil diterima. ID pesanan kamu: " + orderId + ". Klik tombol WhatsApp di bawah untuk mengirim konfirmasi ke admin Jalin.", "success");
+      showStatus("Pesanan berhasil diterima. ID pesanan kamu: " + orderId + ". Klik tombol WhatsApp di bawah agar admin dapat mencocokkan pesanan. Tunggu konfirmasi biaya dan instruksi pembayaran resmi; jangan transfer sebelum mendapatkannya.", "success");
       const whatsappLink = document.createElement("a");
       whatsappLink.href = "https://wa.me/62881081180300?text=" + encodeURIComponent(whatsappMessage);
       whatsappLink.target = "_blank";
@@ -98,6 +104,23 @@
       whatsappLink.style.textDecoration = "none";
       statusBox.appendChild(document.createElement("br"));
       statusBox.appendChild(whatsappLink);
+      const accessToken = String(event.data.customer_access_token || "");
+      if (accessToken) {
+        const accountLink = document.createElement("a");
+        accountLink.href = "akun.html?access=" + encodeURIComponent(accessToken);
+        accountLink.textContent = "Lihat Dashboard Pesanan";
+        accountLink.style.display = "inline-block";
+        accountLink.style.marginTop = "10px";
+        accountLink.style.marginLeft = "10px";
+        accountLink.style.padding = "12px 18px";
+        accountLink.style.borderRadius = "999px";
+        accountLink.style.background = "#594431";
+        accountLink.style.color = "#ffffff";
+        accountLink.style.fontWeight = "700";
+        accountLink.style.textDecoration = "none";
+        statusBox.appendChild(document.createElement("br"));
+        statusBox.appendChild(accountLink);
+      }
       form.reset();
       if (eventDate) eventDate.min = jakartaToday();
       syncThemeChoice();
@@ -128,7 +151,9 @@
 
     const selectedTheme = val("theme_id");
     const selectedService = selectedTheme === "custom" ? "custom" : "template";
+    activeRequestId = createRequestId();
     const payload = {
+      request_id: activeRequestId,
       customer: {
         full_name: val("customer_name"),
         whatsapp: val("whatsapp"),
@@ -181,6 +206,7 @@
     window.setTimeout(() => {
       if (!waiting) return;
       waiting = false;
+      activeRequestId = "";
       submitButton.disabled = false;
       submitButton.querySelector("span").textContent = "Kirim permintaan pesanan";
       showStatus("Belum ada konfirmasi dari server. Coba muat ulang halaman; jika pesanan sudah masuk, jangan kirim ulang. Hubungi admin untuk pengecekan.", "error");
