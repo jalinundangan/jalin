@@ -81,7 +81,7 @@
       const orderId = String(event.data.order_id || "");
       const customerName = val("customer_name");
       const whatsappMessage = "Halo Admin Jalin, saya sudah mengisi formulir pemesanan undangan.\nNama: " + customerName + "\nID Pesanan: " + orderId + "\nMohon info langkah selanjutnya.";
-      showStatus("Pesanan berhasil diterima. ID pesanan kamu: " + orderId + ". Klik tombol WhatsApp di bawah untuk mengirim konfirmasi ke admin Jalin.", "success");
+      showStatus("Pesanan berhasil diterima. ID pesanan kamu: " + orderId + ". Klik tombol WhatsApp di bawah agar admin dapat mencocokkan pesanan. Tunggu konfirmasi biaya dan instruksi pembayaran resmi; jangan transfer sebelum mendapatkannya.", "success");
       const whatsappLink = document.createElement("a");
       whatsappLink.href = "https://wa.me/62881081180300?text=" + encodeURIComponent(whatsappMessage);
       whatsappLink.target = "_blank";
