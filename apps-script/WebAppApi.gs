@@ -1,4 +1,19 @@
 /**
+ * GET public pricing configuration as JSONP for the static GitHub Pages site.
+ * Only public prices and promotion copy are exposed; never return admin settings.
+ */
+function doGet(e) {
+  const callback = e && e.parameter ? String(e.parameter.callback || "") : "";
+  const config = ambilPengaturanPublikJalin_();
+  const json = JSON.stringify(config).replace(/</g, "\\u003c");
+  if (callback && /^[A-Za-z_$][0-9A-Za-z_$\.]{0,80}$/.test(callback)) {
+    return ContentService.createTextOutput(callback + "(" + json + ");")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
  * JALIN UNDANGAN — public order form bridge
  * Add this file to the same Apps Script project as OrderService.gs.
  * The website posts a JSON payload to this Web App using a hidden iframe,
