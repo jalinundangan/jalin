@@ -1,5 +1,5 @@
 (() => {
-  const ENDPOINT = "https://script.google.com/macros/s/AKfycby8wNIUIpdAhh4JsxuBjV_tPyQYjFcIeC2Kha9HV494Lfk8QA1aiVOnWIK4qV1NBufu/exec";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxkv9MRuaK4nKhGDHQ2_Pr_dlpqTQWGJstpoQxUECu0-kpmeMpJB55jhwmeFfwHxA/exec";
   const form = document.getElementById("orderForm");
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -8,23 +8,22 @@
   const statusBox = document.getElementById("formStatus");
   const submitButton = form.querySelector('button[type="submit"]');
   let waiting = false;
-  const serviceRadios = [...form.querySelectorAll('input[name="service_type"]')];
+  const themeSelect = form.elements.theme_id;
   const briefField = document.getElementById("briefField");
   const briefInput = form.elements.custom_brief;
   const requestedTheme = new URLSearchParams(window.location.search).get("theme");
-  if (requestedTheme === "yhola-ardan") {
-    const templateRadio = serviceRadios.find(r => r.value === "template");
-    if (templateRadio) templateRadio.checked = true;
+  const themeAliases = { "yh ola-ardan": "taman", "yh ola_ardan": "taman", "yh ola": "taman", "yhola-ardan": "taman" };
+  const normalizedRequestedTheme = requestedTheme ? (themeAliases[requestedTheme.toLowerCase()] || requestedTheme.toLowerCase()) : "";
+  if (themeSelect && normalizedRequestedTheme && [...themeSelect.options].some(o => o.value === normalizedRequestedTheme)) {
+    themeSelect.value = normalizedRequestedTheme;
   }
-  function syncServiceChoice() {
-    const selected = serviceRadios.find(r => r.checked);
-    const isCustom = !selected || selected.value === "custom";
-    serviceRadios.forEach(r => r.closest(".service-option")?.classList.toggle("selected", r.checked));
+  function syncThemeChoice() {
+    const isCustom = !themeSelect || themeSelect.value === "custom";
     if (briefField) briefField.hidden = !isCustom;
     if (briefInput) briefInput.required = isCustom;
   }
-  serviceRadios.forEach(r => r.addEventListener("change", syncServiceChoice));
-  syncServiceChoice();
+  if (themeSelect) themeSelect.addEventListener("change", syncThemeChoice);
+  syncThemeChoice();
 
   function showStatus(message, type) {
     statusBox.textContent = message;
@@ -63,8 +62,8 @@
     submitButton.querySelector("span").textContent = "Mengirim pesanan…";
     showStatus("Sedang mengirim pesanan. Mohon jangan tutup halaman ini.", "success");
 
-    const selectedService = serviceRadios.find(r => r.checked)?.value || "custom";
-    const selectedTheme = selectedService === "template" ? "yhola-ardan" : "custom";
+    const selectedTheme = val("theme_id");
+    const selectedService = selectedTheme === "custom" ? "custom" : "template";
     const payload = {
       customer: {
         full_name: val("customer_name"),
