@@ -129,9 +129,12 @@ function simpanPesananJalin(data) {
 
     SpreadsheetApp.flush();
 
+    const customerAccessToken = buatAksesCustomerJalin_(orderId, customerId);
+
     return {
       success: true,
       order_id: orderId,
+      customer_access_token: customerAccessToken,
       customer_id: customerId,
       status: "submitted",
       message: "Pesanan berhasil dicatat. Menunggu pemeriksaan admin."
